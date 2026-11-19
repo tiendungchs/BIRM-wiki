@@ -822,7 +822,7 @@ One INGEST each:
 - [x] `levesque-1984-logic-implicit-explicit-belief.md` — foundations · F · 1984 · LOSSY
 - [x] `bjork-1992-new-theory-of-disuse-stimulus-fluctuation.md` — memory-consolidation · F · 1992 · LOSSY
 - [x] `johnson-1993-source-monitoring.md` — memory-consolidation · F · 1993 · LOSSY
-- [ ] `vereshchagin-2004-kolmogorov-structure-functions-model-selection.md` — foundations · F · 2004
+- [x] `vereshchagin-2004-kolmogorov-structure-functions-model-selection.md` — foundations · F · 2004
 - [ ] `beckers-2019-approximate-causal-abstraction.md` — foundations · F · 2019
 - [ ] `doyle-1979-truth-maintenance-system.md` — neurosymbolic · M · 1979 · LOSSY
 - [ ] `mitchell-1986-explanation-based-generalization-unifying-view.md` — rule-induction · M · 1986 · LOSSY
