@@ -107,8 +107,8 @@ Open, per Levesque: whether either advantage survives quantifiers and metaknowle
 ## Open problems
 
 - **No quantifiers.** Whether a tractable explicit-belief relation exists for a first-order store (schemas with free variables) is open in the source. That is the case [[wiki/concepts/abstraction-graph.md]] needs.
-- **No metaknowledge.** Nesting `B` and `L` is excluded, so no belief about one's own or another's explicit beliefs is expressible.
-- **No write.** The logic says what is explicitly believed, not how a derived sentence becomes explicit. Nothing caches a derivation's result into `𝓑`, which is the cache objective's job.
+- **No metaknowledge.** Nesting `B` and `L` is excluded, so no belief about one's own or another's explicit beliefs is expressible. A justification network handles nesting with mirror nodes ("U believes N") on the modeller's own network, under the assumption that the other agent runs the same program on different data (Doyle 1979, [[wiki/entities/truth-maintenance-system.md]]).
+- **No write.** The logic says what is explicitly believed, not how a derived sentence becomes explicit, or how a belief leaves when its reason goes (that revision is [[wiki/entities/truth-maintenance-system.md]]). Nothing caches a derivation's result into `𝓑`, which is the cache objective's job.
 - **Binary belief.** Every explicit belief is equally held. The depth and confidence registers have no counterpart.
 - **No neural realization.** `(brainstorm)` The containment check is a natural target for a content-addressed store: a query clause completes if some stored clause is a sub-pattern of it. That is pattern completion from a superset cue, the reverse of the usual partial cue. Untested.
 
@@ -120,3 +120,4 @@ Open, per Levesque: whether either advantage survives quantifiers and metaknowle
 - **[[wiki/concepts/amortized-inference.md]]** — a worst-case reason for that page's cache/deriver split, independent of any query distribution: answering from what is held is linear in the store, while answering from what follows is co-NP-complete. The fallback to the expensive path is the planned act Levesque describes, with no rule given for when to take it.
 - **[[wiki/concepts/reasoning.md]]** — supplies two truth-preserving relations, classical implication and tautological entailment, for that census's missing deduction. They are separated by tractability rather than by validity, so the census's seven inductive and abductive definitions are unchanged.
 - **[[wiki/concepts/least-general-generalization.md]]** — the same move one level over: Plotkin orders clauses by subsumption because implication may be undecidable, and Levesque bounds belief by entailment because implication is intractable. In both, the store's relation is a decidable fragment of implication.
+- **[[wiki/entities/truth-maintenance-system.md]]** — the dynamic counterpart of this static logic. Both refuse to equate holding a belief with a truth value and hold `P` and `¬P` separately (Belnap's four values). Doyle supplies the write, the revision and the nested belief spaces this logic lacks, but with no semantics and no complexity bound.
