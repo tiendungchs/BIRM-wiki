@@ -16,7 +16,7 @@ The wiki reaches this model from [[wiki/concepts/analogical-mapping.md]]. It is 
 | **Node attribute** | iBOT (image BERT pre-training with online tokenizer) ViT-L/16, ImageNet-1K, self-supervised masked image modelling. Final-layer 1024-d patch embeddings, bilinearly interpolated at each part coordinate | DGCNN (Dynamic Graph Convolutional Neural Network), supervised part segmentation on ShapeNetPart (16 **man-made** categories, ~17k models). 64-d third-EdgeConv-layer embedding, averaged over the cluster. **Never trained on animals** |
 | **Edge attribute** (hand-defined, not learned) | `r_θ` = three cosines between the vectors `c_i − c_j`, `c_i − c_0`, `c_j − c_0` (`c_0` = object centroid); `r_δ = [c_j − c_i, c_i − c_0, c_j − c_0]` divided by the per-axis coordinate range. Edge = `[r_θ, r_δ]` | Same, in 3D, from cluster centres |
 | **Mapper** | PAM, `α = 0.9`, 500 iterations | PAM, `α = 0.9`, 200 iterations |
-| **Read-out** | Each target node takes its strongest source node; labels are transferred | Source marker → nearest source cluster → mapped target cluster → the point minimising `⅓(|Δd_local| + |Δd_global| + |Δd_feat|)` (distance to cluster centre, to object centre, in feature space) → projected to the 2D view shown to humans |
+| **Read-out** | Each target node takes its strongest source node; labels are transferred | Source marker → nearest source cluster → mapped target cluster → the point minimising `⅓(\|Δd_local\| + \|Δd_global\| + \|Δd_feat\|)` (distance to cluster centre, to object centre, in feature space) → projected to the 2D view shown to humans |
 
 ### Objective as printed
 

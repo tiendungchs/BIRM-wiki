@@ -171,7 +171,7 @@ Comparison here is not passive accumulation of feature statistics across example
 | Step | Mechanism |
 |---|---|
 | Correspondence first | The schema is an empty analog. Each driver token gets a schema token the first time it fires, wired by the same minting rule that makes analogical inferences |
-| Shared features weigh double | Recipient feedback to the semantic units gives features shared by the mapped pair ≈ 2× the input of unshared ones. Divisive normalization (`a_i = n_i / max(max|n|, 1)`) turns that into stronger schema weights |
+| Shared features weigh double | Recipient feedback to the semantic units gives features shared by the mapped pair ≈ 2× the input of unshared ones. Divisive normalization (`a_i = n_i / max(max\|n\|, 1)`) turns that into stronger schema weights |
 | What is abstracted is what was attended | Propositions never fired never enter the schema, so firing order and pragmatic importance set its content (the *focus determines schema quality* result below, as a mechanism) |
 | Iterated, it converges on statistics | Unique features are down-weighted, never deleted, so feature weights approach their frequency across examples. Identity function: `number` weight .98 after two examples, .44 after a third with no shared object features. A role-defined, progressively universal `f(x) = x` |
 
