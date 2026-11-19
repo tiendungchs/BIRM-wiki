@@ -381,5 +381,5 @@ The ladder is a **priority order, not a quality order**: L0 before L1 before L2,
 | T414 | Does the hippocampus split space and time across subfields, or carry both in every subfield? | `L1` | `LIVE` | 3 | [[wiki/tensions/t414.md]] |
 | T415 | Which hippocampal recurrent field holds the item attractor: CA3, with the dentate as separator, or the dentate, with CA3 as a heteroassociative sequence stepper? | `L1` | `LIVE` | 4 | [[wiki/tensions/t415.md]] |
 | T416 | Does analogical mapping need explicit higher-order relations (propositions that take propositions as arguments), or do pairwise relations among co-occurring concepts suffice? | `L1` | `LIVE` | 4 | [[wiki/tensions/t416.md]] |
-| T417 | Does a correct read write, or does depth move only on a mismatch with what is then observed? | `L0` | `LEANING` | 2 | [[wiki/tensions/t417.md]] |
+| T417 | Does a correct read write, or does depth move only on a mismatch with what is then observed? | `L0` | `LEANING` | 3 | [[wiki/tensions/t417.md]] |
 | T418 | Is provenance returned with a memory as a stored field, or attributed by the reader from the memory's qualities? | `L2` | `LEANING` | 5 | [[wiki/tensions/t418.md]] |
