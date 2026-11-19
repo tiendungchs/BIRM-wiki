@@ -144,6 +144,7 @@ So the token carries a usable *ranking* of when retrieval is needed. But its bui
 - **[[wiki/concepts/metacognitive-efficiency.md]]** — the gate is a type-2 decision ("does my parametric memory suffice?") whose *criterion* is miscalibrated while its *ranking* is usable. Moving `δ` from argmax to 0.2 is a pure bias shift worth 17.2 PopQA points. The critic's quality is reported only as agreement rates, the bias-confounded measure that page deprecates.
 - **[[wiki/concepts/adaptive-computation-time.md]]** — the same price-of-computation constant on the retrieval axis. `δ` plays ACT's `τ`: a hand-set exchange rate between another read and accuracy, retuned per task (`G107`).
 - **[[wiki/concepts/analogical-mapping.md]]** — a generation-time answer to that page's provenance-loss result. Every segment carries a passage pointer and a support grade, and answers not grounded in retrieved text fall from 15–20% to 2%. The tag certifies overlap with the passage rather than truth, and it is never shown to survive downstream (`G71`).
+- **[[wiki/concepts/source-monitoring.md]]** — the biological alternative to this page's tag: the human reader keeps no source field and attributes provenance from the record's qualities under a criterion, with a plausibility check beside the quality check. The support token is a field written at emission (`T418` Position A) and grades overlap with the passage, so it is the quality check without the plausibility one.
 
 ---
 

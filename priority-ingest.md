@@ -9,7 +9,7 @@ One INGEST each:
 - [x] `plotkin-1970-note-on-inductive-generalization.md` — rule-induction · F · 1970 · LOSSY
 - [x] `levesque-1984-logic-implicit-explicit-belief.md` — foundations · F · 1984 · LOSSY
 - [x] `bjork-1992-new-theory-of-disuse-stimulus-fluctuation.md` — memory-consolidation · F · 1992 · LOSSY
-- [ ] `johnson-1993-source-monitoring.md` — memory-consolidation · F · 1993 · LOSSY
+- [x] `johnson-1993-source-monitoring.md` — memory-consolidation · F · 1993 · LOSSY
 - [ ] `vereshchagin-2004-kolmogorov-structure-functions-model-selection.md` — foundations · F · 2004
 - [ ] `beckers-2019-approximate-causal-abstraction.md` — foundations · F · 2019
 - [ ] `doyle-1979-truth-maintenance-system.md` — neurosymbolic · M · 1979 · LOSSY
