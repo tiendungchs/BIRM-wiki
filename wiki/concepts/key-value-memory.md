@@ -86,6 +86,7 @@ Three claims, each with the evidence the review assembles (all cited, none run b
 | Berens et al.: over a retention interval, **accessibility** declines while **precision** does not | memories vanish whole and return sharp — the signature of an addressing failure |
 | Retrograde amnesia shrinks; protein-synthesis-inhibition amnesia recovers on delayed test, and can be reversed *by the amnestic agent itself* | the trace outlived the loss of access |
 | Extinction is followed by spontaneous recovery and single-reminder reinstatement | same, in conditioning |
+| Retrieval-induced forgetting: practised items .73, items of unpractised categories .49, unpractised items of practised categories .37 (Anderson & Bjork 1990). In an AB–AC design, testing the List 2 response cuts 24-h List 1 recall from 63% to 49% (Richardson-Klavehn 1988). Both via Bjork & Bjork 1992 ([[wiki/concepts/storage-retrieval-strength.md]]) | the interference is cue-specific and set by *reads*, not by new storage: an address loses to rivals that share its cue |
 
 ### 2. Keys are hippocampal, values neocortical
 
@@ -152,3 +153,4 @@ The repulsion result is the load-bearing one: it is representational change driv
 - **[[wiki/concepts/associative-memory.md]]** — the operation this page's split is a decision *within*: the four decisions (code, kernel, separation operator, write rule) are independent, so `K = V` is a constraint on the first and every autoassociative capacity number is a number for the constrained case — and this page's linear-layer identity is that page's fifth instance of the elimination principle.
 - **[[wiki/concepts/recollection-familiarity.md]]** — the anatomy behind this page's "keys are matched but never recalled": familiarity arrives ~100 ms before contextual detail, but the lesion evidence places it in a perirhinal item code that survives hippocampal removal, so the early match may belong to a module outside the store (`T407`).
 - **[[wiki/entities/perirhinal-cortex.md]]** — the specification of the rival location for this page's early match: an item-familiarity decrement readable at the same ~75 ms latency as identity, computed outside the store and rare inside it, which is `T407` Position B's version of the "do I hold anything?" gate.
+- **[[wiki/concepts/storage-retrieval-strength.md]]** — this page's first claim as a behavioural theory: storage strength is never lost and retrieval strength is what interference removes, and retrieval-induced forgetting places that interference at reads within a cue set, a key losing to rivals that share its query.
