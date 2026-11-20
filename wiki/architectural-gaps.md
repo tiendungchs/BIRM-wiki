@@ -76,14 +76,14 @@ The ladder is a **priority order, not a quality order**: L0 before L1 before L2,
 | G58 | No control layer is instantiated by the existence of a choice at its own level | part | `L1` | `OPEN` | 3 | [[wiki/gaps/g058.md]] |
 | G59 | Every hierarchical controller lets its lower level see the same observation as its upper level | part | `L2` | `OPEN` | 10 | [[wiki/gaps/g059.md]] |
 | G60 | Every architecture derives its retrieval query from the goal; none chooses the query | part | `L2` | `OPEN` | 11 | [[wiki/gaps/g060.md]] |
-| G61 | Exploration is always an external schedule, never part of the selector | part | `L1` | `OPEN` | 15 | [[wiki/gaps/g061.md]] |
+| G61 | Exploration is always an external schedule, never part of the selector | part | `L1` | `OPEN` | 16 | [[wiki/gaps/g061.md]] |
 | G62 | Nothing scores a world model by what a planner can do with it | part | `L0` | `OPEN` | 10 | [[wiki/gaps/g062.md]] |
 | G63 | The behaviour policy is a load-bearing parameter of world-model estimation, and every mechanism the wiki has for improving an agent destroys it | part | `L0` | `OPEN` | 15 | [[wiki/gaps/g063.md]] |
 | G64 | No architecture lets one modulator set a gain and a learning rate at once | part | `L2` | `OPEN` | 5 | [[wiki/gaps/g064.md]] |
 | G65 | Nothing protects a pretrained representation from a downstream module's initialisation transient except switching its learning off | part | `L3` | `CONTESTED` | 4 | [[wiki/gaps/g065.md]] |
 | G66 | No sampler draws training pairs with respect to the quantity being learned | part | `L3` | `OPEN` | 6 | [[wiki/gaps/g066.md]] |
 | G67 | Nothing decides how many timescales a model needs, or where the boundaries between them go | part | `L1` | `OPEN` | 17 | [[wiki/gaps/g067.md]] |
-| G68 | Every architecture in the wiki is a proposer; nothing is a rejector | part | `L1` | `OPEN` | 16 | [[wiki/gaps/g068.md]] |
+| G68 | Every architecture in the wiki is a proposer; nothing is a rejector | part | `L1` | `OPEN` | 17 | [[wiki/gaps/g068.md]] |
 | G69 | No architecture creates variables on demand | part | `L1` | `PARTIAL` | 15 | [[wiki/gaps/g069.md]] |
 | G70 | Every induced program in the wiki is a straight-line composition; nothing induces a loop, and the cost is that no program can extrapolate a count | part | `L0` | `PARTIAL` | 11 | [[wiki/gaps/g070.md]] |
 | G71 | A generated inference is never tagged as one; transferred content becomes indistinguishable from observed content | part | `L2` | `OPEN` | 8 | [[wiki/gaps/g071.md]] |
