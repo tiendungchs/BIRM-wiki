@@ -84,6 +84,8 @@ O2 is the machine-side restatement of the same family, split by *what* is being 
 
 **A fifth O2 criterion, stated over interventions** ([[wiki/concepts/causal-abstraction.md]], Beckers, Eberhardt & Halpern 2019). A coarse causal model is a legitimate level of a fine one when, for every allowed intervention, acting then coarse-graining equals coarse-graining then acting. It is legitimate to within `α` when the two paths are at most `α` apart under a chosen metric on coarse states. Unlike the four criteria above, it is relative to a metric the modeller picks and to a set of coarse interventions the level admits.
 
+**A sixth O2 criterion, priced in value over a partition** ([[wiki/concepts/approximate-state-abstraction.md]], Abel, Hershkowitz & Littman 2016). A cell of a ground MDP is legitimate when its members agree within `ε` on `Q*`, or on reward and block-summed transitions. Planning in the abstract MDP then loses at most `2εη_f` value at every ground state. The tightest form needs the solved task. The task-free form's constant grows with `|S_G|` and is vacuous on every domain the source runs.
+
 ---
 
 ## Family U — use, and the only sense that survives a closed system
@@ -156,3 +158,4 @@ And the one substantive position: the wiki's requirements on `g` should be resta
 - **[[wiki/entities/near-optimal-goal-representation.md]]** — sense O2's state-abstraction half with a price attached: a goal space lossy for reconstruction and bounded-lossy for return, and the VAE arm shows the two criteria select different representations on the same task.
 - **[[wiki/concepts/abstraction-graph.md]]** — **(brainstorm)** the O-family given a graph: generality (a schema's distance from a ground fact by instantiation) orders the vocabulary, grain and prediction horizon are node attributes rather than rival senses, and the compression definition's "discarded" disjunct becomes a lossy edge whose discarded detail is priced by an error `ε`.
 - **[[wiki/concepts/causal-abstraction.md]]** — a fifth state-abstraction criterion for sense O2, stated over interventions rather than over prediction: a coarse level is legitimate to within `α` when acting and coarse-graining commute, under a chosen coarse metric and intervention set.
+- **[[wiki/concepts/approximate-state-abstraction.md]]** — a sixth state-abstraction criterion for sense O2, priced in value like Nachum et al.'s goal-space bound but over a partition of a given state set: cells agree within `ε` on `Q*` or on the model, and the coarsening costs at most `2εη_f`.
