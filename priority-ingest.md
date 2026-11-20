@@ -21,5 +21,5 @@ One INGEST each:
 - [x] `ullman-2012-theory-learning-stochastic-search-language-of-thought.md` — rule-induction · M · 2012
 - [x] `abel-2016-near-optimal-behavior-approximate-state-abstraction.md` — rl-planning · M · 2016
 - [x] `dasgupta-2017-where-do-hypotheses-come-from.md` — rule-induction · M · 2017
-- [ ] `minton-1990-quantitative-results-utility-explanation-based-learning.md` — rule-induction · R · 1990 · LOSSY
+- [x] `minton-1990-quantitative-results-utility-explanation-based-learning.md` — rule-induction · R · 1990 · LOSSY
 - [ ] `knoblich-1999-constraint-relaxation-chunk-decomposition-insight.md` — reasoning-eval · R · 1999 · LOSSY
