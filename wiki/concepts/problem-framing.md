@@ -89,6 +89,21 @@ Two things this does to the page's argument. **It supports the claim in text and
 
 ---
 
+## Revising a held framing, measured in people
+
+Knoblich et al. 1999 ([[wiki/concepts/representational-change.md]]) measure the step between this page's two stages that neither stage names: a framing retrieved by reminding (arithmetic, for matchstick equations) fails, and is revised rather than replaced.
+
+| Framing part | Revision operator | Order | Evidence |
+|---|---|---|---|
+| **Constraints on what counts as a solution** | Relaxation | Narrow scope first: value < operator < tautology (the form of the goal equation) | Median Block-1 times 40–61 / 95–155 / 300 s across three experiments, never out of order |
+| **Parse of the input** | Chunk decomposition | Loose chunks (parts are themselves meaningful) before tight ones | Tight-chunk problems ≈ the two-constraint problems in difficulty |
+
+- **The two parts dissociate.** Presenting the goal's forbidden form once removes the constraint difficulty (regular C 175 → 11 s) and leaves the chunk difficulty untouched.
+- **A revision transfers by the revised element, not by surface similarity.** Four similarity levels gave 95–99% Block-2 solution, F(3, 74) = 0.34.
+- **The trigger is failure, not a framing-error detector.** It works here because each problem is a single move, so persistent failure is close to exhausting the frame.
+
+---
+
 ## Where the framing comes from in each wiki architecture
 
 | Source of the representation | Instances |
@@ -111,7 +126,7 @@ The last row is the gap. The nearest partial mechanisms the wiki holds are [[wik
 - **Nothing in the wiki constructs a representation** (gap G73). Every discovery result is discovery of structure *over a given variable set*.
 - **The framing language has one candidate and no implementation.** [[wiki/concepts/visual-routines.md]] specifies what an open space of representations could be *made of* — compositions of a small fixed set of elemental visual operations — and leaves the assembly mechanism (what compiles a routine for a goal) as four paragraphs of desiderata. Nothing in the wiki has built it, so the last row of the table above is proposed rather than empty.
 - **Nothing chooses a parse of the input either** (gap G75), which is the one framing decision that survives inside a format designed to fix the framing, and the one humans are observed making per task.
-- **No criterion decides that a framing is wrong**, as opposed to that a solution within it failed — the framing-level instance of `G17`, and the harder one, since every certification instrument in the wiki is scored inside a framing that is handed to it. A learner that cannot distinguish these will spend unbounded compute optimising inside a bad representation — which is the shape of every reported large-compute ARC failure.
+- **No criterion decides that a framing is wrong**, as opposed to that a solution within it failed — the framing-level instance of `G17`, and the harder one, since every certification instrument in the wiki is scored inside a framing that is handed to it. A learner that cannot distinguish these will spend unbounded compute optimising inside a bad representation — which is the shape of every reported large-compute ARC failure. People do not have such a criterion either. They revise on persistent failure in a fixed narrowest-first order (Knoblich et al. 1999, [[wiki/concepts/representational-change.md]]). That substitutes for a criterion only where the in-frame space is small enough to exhaust.
 - **The cost of a wrong attempt is unpriced everywhere** (gap G74). Every score in the wiki is obtained under free retries; no benchmark here reports first-attempt performance separately, except where exact-match scoring at `pass@2` forces it.
 - **The assumption dilemma has no calibration procedure.** How many regularity assumptions to install, and how to withdraw one that is failing, is stated as a trade-off and left unquantified.
 - **Goal specification in an unframed world.** The proposed benchmark requires measurable goal fulfilment in worlds nobody has represented, and no mechanism supplies it (G72).
@@ -150,3 +165,4 @@ The last row is the gap. The nearest partial mechanisms the wiki holds are [[wik
 - **[[wiki/concepts/perception-reasoning-dissociation.md]]** — this page's split given a protocol and a number on visual tasks: a four-step taxonomy (perceive demonstrations → induce → perceive test → apply) attributes 84–89% of one-stage failures to the two framing steps, with the caveat that earliest-step attribution over a sequential dependency graph awards every joint failure to framing by construction.
 - **[[wiki/concepts/abstraction-graph.md]]** — **(brainstorm)** framing as an operation over a held structure: choose the root set to expand a derivation from, scored by how much of the domain the roots derive. That answers `G73`'s weaker demand (select among frames the agent already holds) and leaves the stronger one, constructing a frame, exactly where this page puts it.
 - **[[wiki/entities/lateral-frontoparietal-network.md]]** — the only place in the wiki where the framing stage has a candidate necessary substrate: focal parietal BA 7/40 lesions take verbal transitive inference to chance while rostrolateral lesions spare it, and the authors attribute the deficit to mapping propositions onto a spatial model before composing it, a step that pictorial premises skip (Waechter et al. 2013; interpretation, not a manipulated variable).
+- **[[wiki/concepts/representational-change.md]]** — the measured human operator for revising a held framing rather than constructing one: a retrieved frame splits into constraints on the solution and a parse of the input, each revised narrowest-first on failure, one-shot and transferred by the revised element (Knoblich et al. 1999). That fills the step between `G73`'s weak demand (select a held frame) and its strong one (construct a frame).

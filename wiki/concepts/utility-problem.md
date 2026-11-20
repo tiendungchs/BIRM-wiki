@@ -134,6 +134,7 @@ Read against [[wiki/concepts/abstraction-graph.md]]. Under that page's rules PRO
 - **[[wiki/concepts/computational-reuse.md]]** — the cost side that page's space–time trade leaves out. A cache entry is paid for at every lookup that tests it, not only in storage. PRODIGY's admit-then-validate rule is a built answer to that page's open questions of when to cache and how long to keep an entry.
 - **[[wiki/concepts/temporal-abstraction-options.md]]** — macro-operators are options in a planner, and they show the same negative transfer in two forms. Unselective macros are slower than no macros in every domain. Selective blocks-world macros skip the intermediate states where cycle detection would act, giving solutions 50% longer. Empirical utility validation is a built rule for discarding a compiled action, the mechanism that page says HRL lacks.
 - **[[wiki/entities/dreamcoder.md]]** — the other built acceptance test for a learned library entry. DreamCoder admits an abstraction if it raises the posterior, a description-length price. PRODIGY admits a rule if it saves more time than its match costs, a read-cost price. Neither prices what the other does.
+- **[[wiki/concepts/representational-change.md]]** — a second cost of a cached chunk, not counted in match time. A chunk from past experience can hide the components a new problem needs, and the impasse lasts until it is decomposed. Neither PRODIGY nor Soar has decomposition, and the source notes no model of it existed in 1999.
 
 ---
 
