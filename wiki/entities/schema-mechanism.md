@@ -13,7 +13,7 @@
 | Component | Definition | Note |
 |---|---|---|
 | **Item** | A binary state element, On or Off. *Primitive* items are wired to sensors; *synthetic* items are built (below) | The central system sees peripheral outputs only as uninterpreted tokens ("gensyms") |
-| **Schema** | `(context, action, result)`; context and result are possibly empty sets of items or negated items | Asserts `P(result | context, action) > P(result | context, ¬action)`. **Not a rule to act**: it says what would happen, not what to do |
+| **Schema** | `(context, action, result)`; context and result are possibly empty sets of items or negated items | Asserts `P(result \| context, action) > P(result \| context, ¬action)`. **Not a rule to act**: it says what would happen, not what to do |
 | **Context** | Items that must hold for the assertion | **Not a precondition for taking the action**: one action is taken in many contexts with different expected results |
 | **Reliable schema** | One whose action makes the result *likely*, not just more likely; reliability is tracked empirically per schema | Only reliable schemas enter plans. Unreliable ones are stepping stones |
 | **Extended result** | One slot per item in the database (primitive and synthetic): does this item turn On (Off) more often right after the schema activates than when it does not? | A significant difference spawns a spinoff with the item (or its negation) added to the result |
@@ -36,7 +36,7 @@
 
 | Step | Statistic | Output |
 |---|---|---|
-| 1. Result discovery | Per item: `P(item turns On | schema just activated)` vs `P(item turns On | not activated)` | Spinoff with the item in its result. The result may be *arbitrarily unlikely*; it need only be significantly more likely than without the action |
+| 1. Result discovery | Per item: `P(item turns On \| schema just activated)` vs `P(item turns On \| not activated)` | Spinoff with the item in its result. The result may be *arbitrarily unlikely*; it need only be significantly more likely than without the action |
 | 2. Context discovery | Per item, on the spinoff: reliability when the item is On (Off) vs overall | Spinoff with the item in its context |
 | 3. Alternate | Steps 1 and 2 repeat on each new spinoff | A reliable schema is typically reached through a series of intermediate unreliable ones |
 
@@ -124,7 +124,7 @@ Detailed in the 1985 and 1986 reports; summarised here. **Not run** beyond its f
 | Production rule | `(condition ∧ action) → effect` | — | No | — |
 | [[wiki/concepts/explanation-based-generalization.md]] | Rule from one proof | Proof from a domain theory; no statistics | No | — |
 | [[wiki/concepts/temporal-abstraction-options.md]] | `⟨I, π_o, β⟩` | Discovery families in that page's table | No | Only when executed |
-| [[wiki/concepts/predictive-state-representations.md]] | Core-test predictions `p(Q | h)` | Rank of the system-dynamics matrix | The state *is* test predictions | — |
+| [[wiki/concepts/predictive-state-representations.md]] | Core-test predictions `p(Q \| h)` | Rank of the system-dynamics matrix | The state *is* test predictions | — |
 | [[wiki/entities/hidden-state-inference-remapping.md]] | Latent context under a Chinese Restaurant Process prior | Posterior over a new vs existing cause | Yes, when observations are unexplained (Bayesian) | — |
 | [[wiki/entities/cscg.md]] | Clones of an observation in a hidden Markov model | Expectation-maximisation over a fixed clone pool | Pre-allocated, not minted | — |
 

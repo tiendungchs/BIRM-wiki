@@ -556,6 +556,9 @@ Abbreviations used across the wiki. Per the schema, terms are expanded in place 
 | CTW | Context Tree Weighting | A Bayesian mixture over all bounded-depth context-tree sources, computable in time linear in the sequence length; a practical approximation to the universal predictor ([[wiki/concepts/universal-induction.md]]) |
 | FOIL | First Order Inductive Learner | Quinlan 1990's top-down inductive-logic-programming search: start from the most general clause and add body literals by information gain; the opposite direction to building the least general generalization ([[wiki/concepts/least-general-generalization.md]], [[wiki/entities/ilp-arc-synthesizer.md]]) |
 | STAR | Structured Tensor Analogical Reasoning | Halford et al.'s tensor-product analogy model, listed with SME, ACME and LISA as a representation-matching mapper that needs hand-coded inputs ([[wiki/entities/pam.md]]) |
+| EBG | Explanation-Based Generalization | Mitchell, Keller & Kedar-Cabelli 1986: generalize from one example by explaining, with a domain theory, why it satisfies the goal concept, then regressing the goal through the explanation to an operational sufficient condition ([[wiki/concepts/explanation-based-generalization.md]]) |
+| RTDP | Real-Time Dynamic Programming | Barto, Bradtke & Singh 1995: trial-based Bellman backups along the paths the current greedy policy visits; the comparison algorithm on [[wiki/entities/lao-star.md]] |
+| STRIPS | Stanford Research Institute Problem Solver | Fikes & Nilsson 1971 planner and its add/delete-list operator language; the extended robot domain on [[wiki/concepts/utility-problem.md]] and [[wiki/concepts/explanation-based-generalization.md]] |
 
 ## Neuroscience
 
@@ -678,7 +681,7 @@ Abbreviations used across the wiki. Per the schema, terms are expanded in place 
 | CCC | Concordance Correlation Coefficient | Agreement measure that penalises both decorrelation and magnitude mismatch (1 = identical, 0 = unrelated); used where a correlation alone would ignore that two maps are on different scales |
 | MTL | Medial Temporal Lobe | Hippocampus and surrounding cortex |
 | TCM | Temporal Context Model | Howard & Kahana's drifting-context model of episodic recall, extended to the entorhinal place code ([[wiki/entities/temporal-context-model.md]]) |
-| CRP | Conditional Response Probability | Probability of recalling an item at lag `+k`/`−k` from the one just recalled; the standard measure of temporal contiguity in free recall |
+| CRP | **Two senses — read the host page.** (i) Conditional Response Probability; (ii) Chinese Restaurant Process | (i) probability of recalling an item at lag `+k`/`−k` from the one just recalled; the standard measure of temporal contiguity in free recall; (ii) the nonparametric prior over partitions in which observation `n+1` joins an existing cluster in proportion to its size or opens a new one in proportion to `α` ([[wiki/entities/latent-cause-model.md]], [[wiki/concepts/contextual-inference.md]]) |
 | DMS / DNMS | Delayed (Non-)Match to Sample | Recognition tasks over a delay; the animal analogue of a recency test |
 | PFC | Prefrontal Cortex | |
 | VIP (ventral intraparietal) | Ventral IntraParietal area | The intraparietal-sulcus subregion holding 15–20% number-selective neurons, where a numerical working-memory representation survives a distractor ([[wiki/concepts/numerosity.md]]) |
