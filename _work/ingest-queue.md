@@ -826,7 +826,7 @@ One INGEST each:
 - [x] `beckers-2019-approximate-causal-abstraction.md` — foundations · F · 2019
 - [x] `doyle-1979-truth-maintenance-system.md` — neurosymbolic · M · 1979 · LOSSY
 - [x] `mitchell-1986-explanation-based-generalization-unifying-view.md` — rule-induction · M · 1986 · LOSSY
-- [ ] `drescher-1987-mechanism-early-piagetian-learning.md` — world-models · M · 1987 · LOSSY
+- [x] `drescher-1987-mechanism-early-piagetian-learning.md` — world-models · M · 1987 · LOSSY
 - [ ] `hansen-2001-lao-star-heuristic-search-solutions-with-loops.md` — rl-planning · M · 2001 · LOSSY
 - [ ] `kemp-2008-discovery-of-structural-form.md` — latent-graph · M · 2008
 - [ ] `gershman-2010-context-learning-extinction.md` — memory-consolidation · M · 2010 · LOSSY
