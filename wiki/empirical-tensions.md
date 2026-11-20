@@ -254,7 +254,7 @@ The ladder is a **priority order, not a quality order**: L0 before L1 before L2,
 | T286 | Is write-side randomization content-blind? | `L3` | `LIVE` | 2 | [[wiki/tensions/t286.md]] |
 | T287 | Must a compound representation stay decomposable into its constituents? | `L3` | `BOTH` | 2 | [[wiki/tensions/t287.md]] |
 | T288 | Can a domain-general learner acquire hierarchical syntactic structure from positive evidence alone? | `L0` | `LIVE` | 1 | [[wiki/tensions/t288.md]] |
-| T289 | Did the human-specific capacity require a new component, or a re-weighting of components that were already there? | `L1` | `LIVE` | 7 | [[wiki/tensions/t289.md]] |
+| T289 | Did the human-specific capacity require a new component, or a re-weighting of components that were already there? | `L1` | `LIVE` | 8 | [[wiki/tensions/t289.md]] |
 | T290 | Is the human-unique lateralisation an adaptation for the functions that are lateralised, or a consequence of being large? | `L4` | `LIVE` | 2 | [[wiki/tensions/t290.md]] |
 | T291 | When a model fails a capability test, has the capability been measured, or its deployment under one frame? | `L0-INSTR` | `LIVE` | 4 | [[wiki/tensions/t291.md]] |
 | T292 | The ape null on shared intentionality: is the representation absent, or present and undeployed? | `L0-INSTR` | `LIVE` | 3 | [[wiki/tensions/t292.md]] |
@@ -294,15 +294,15 @@ The ladder is a **priority order, not a quality order**: L0 before L1 before L2,
 | T327 | Is a world model's payoff the rollout, or the state it carries? | `L1` | `LIVE` | 4 | [[wiki/tensions/t327.md]] |
 | T328 | Does a per-neuron error need an electrically independent compartment, or is a magnitude residual on coincident events enough? | `L3` | `LIVE` | 3 | [[wiki/tensions/t328.md]] |
 | T329 | Do pre/post spike pairs contribute to plasticity independently? | `L3` | `LEANING` | 5 | [[wiki/tensions/t329.md]] |
-| T330 | Is analogy a pipeline of separable subprocesses, or one search whose "subprocesses" are facets of it? | `L1` | `LIVE` | 5 | [[wiki/tensions/t330.md]] |
+| T330 | Is analogy a pipeline of separable subprocesses, or one search whose "subprocesses" are facets of it? | `L1` | `LIVE` | 6 | [[wiki/tensions/t330.md]] |
 | T331 | Do generalizable concepts require one transmodal store, or do direct modality-to-modality connections suffice? | `L1` | `LEANING` | 2 | [[wiki/tensions/t331.md]] |
-| T332 | Which frontal region is the apex of the lateral-frontal control hierarchy, and does "apex" survive the choice of ordering criterion? | `L2` | `LIVE` | 7 | [[wiki/tensions/t332.md]] |
+| T332 | Which frontal region is the apex of the lateral-frontal control hierarchy, and does "apex" survive the choice of ordering criterion? | `L2` | `LIVE` | 8 | [[wiki/tensions/t332.md]] |
 | T333 | Can long-range theta coherence carry content between two modules, or does it only index a shared relay? | `L2` | `LIVE` | 3 | [[wiki/tensions/t333.md]] |
-| T334 | Is an unobserved relational path written at encoding, or composed at retrieval? | `L2` | `LIVE` | 11 | [[wiki/tensions/t334.md]] |
-| T335 | Do matrix problems and four-term analogies measure the same relational competence? | `L0-INSTR` | `LIVE` | 6 | [[wiki/tensions/t335.md]] |
-| T336 | Is the analogy integrator a 0.33 cc left frontopolar site, or a right frontal network? | `L1` | `LIVE` | 6 | [[wiki/tensions/t336.md]] |
+| T334 | Is an unobserved relational path written at encoding, or composed at retrieval? | `L2` | `LIVE` | 12 | [[wiki/tensions/t334.md]] |
+| T335 | Do matrix problems and four-term analogies measure the same relational competence? | `L0-INSTR` | `LIVE` | 7 | [[wiki/tensions/t335.md]] |
+| T336 | Is the analogy integrator a 0.33 cc left frontopolar site, or a right frontal network? | `L1` | `LIVE` | 7 | [[wiki/tensions/t336.md]] |
 | T337 | Is working-memory capacity a duty cycle over a periodic frame, or a rate of aperiodic bursts? | `L1` | `LIVE` | 2 | [[wiki/tensions/t337.md]] |
-| T338 | Is the relational integrator one shared head with routed inputs, or a tiled family of heads each wired to its own content feed? | `L2` | `LIVE` | 8 | [[wiki/tensions/t338.md]] |
+| T338 | Is the relational integrator one shared head with routed inputs, or a tiled family of heads each wired to its own content feed? | `L2` | `LIVE` | 9 | [[wiki/tensions/t338.md]] |
 | T339 | Does nucleus reuniens carry content between controller and store, or only open the direction? | `L2` | `LIVE` | 3 | [[wiki/tensions/t339.md]] |
 | T340 | Does the episodic store return its output to the stream that wrote it, or to the other one? | `L2` | `LIVE` | 3 | [[wiki/tensions/t340.md]] |
 | T341 | Does a cortical area carry one signed prediction-error population, or two sign-specific ones? | `L1` | `LEANING` | 4 | [[wiki/tensions/t341.md]] |
@@ -376,7 +376,7 @@ The ladder is a **priority order, not a quality order**: L0 before L1 before L2,
 | T409 | Is a stream's structure measured by its statistical complexity `C_μ`, or only by the divergent part of its predictive information? | `L0-INSTR` | `LIVE` | 4 | [[wiki/tensions/t409.md]] |
 | T410 | Does a coarse level that predicts its own future (Markovian macrostates) certify a self-contained level, or must the micro level also add nothing (information closure)? | `L0-INSTR` | `LEANING` | 5 | [[wiki/tensions/t410.md]] |
 | T411 | Does above-chance `B–D` choice after five-term premise training measure an ordering of the items, or item-level reward history? | `L0-INSTR` | `LIVE` | 6 | [[wiki/tensions/t411.md]] |
-| T412 | Is parietal cortex necessary for verbal relational deduction? | `L1` | `LIVE` | 4 | [[wiki/tensions/t412.md]] |
+| T412 | Is parietal cortex necessary for verbal relational deduction? | `L1` | `LIVE` | 5 | [[wiki/tensions/t412.md]] |
 | T413 | Is hippocampal pattern separation domain-general, or one per-stream operation among several? | `L1` | `LIVE` | 2 | [[wiki/tensions/t413.md]] |
 | T414 | Does the hippocampus split space and time across subfields, or carry both in every subfield? | `L1` | `LIVE` | 3 | [[wiki/tensions/t414.md]] |
 | T415 | Which hippocampal recurrent field holds the item attractor: CA3, with the dentate as separator, or the dentate, with CA3 as a heteroassociative sequence stepper? | `L1` | `LIVE` | 4 | [[wiki/tensions/t415.md]] |
