@@ -828,7 +828,7 @@ One INGEST each:
 - [x] `mitchell-1986-explanation-based-generalization-unifying-view.md` — rule-induction · M · 1986 · LOSSY
 - [x] `drescher-1987-mechanism-early-piagetian-learning.md` — world-models · M · 1987 · LOSSY
 - [x] `hansen-2001-lao-star-heuristic-search-solutions-with-loops.md` — rl-planning · M · 2001 · LOSSY
-- [ ] `kemp-2008-discovery-of-structural-form.md` — latent-graph · M · 2008
+- [x] `kemp-2008-discovery-of-structural-form.md` — latent-graph · M · 2008
 - [ ] `gershman-2010-context-learning-extinction.md` — memory-consolidation · M · 2010 · LOSSY
 - [ ] `ullman-2012-theory-learning-stochastic-search-language-of-thought.md` — rule-induction · M · 2012
 - [ ] `abel-2016-near-optimal-behavior-approximate-state-abstraction.md` — rl-planning · M · 2016
