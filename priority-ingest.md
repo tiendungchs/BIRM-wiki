@@ -18,7 +18,7 @@ One INGEST each:
 - [x] `hansen-2001-lao-star-heuristic-search-solutions-with-loops.md` — rl-planning · M · 2001 · LOSSY
 - [x] `kemp-2008-discovery-of-structural-form.md` — latent-graph · M · 2008
 - [x] `gershman-2010-context-learning-extinction.md` — memory-consolidation · M · 2010 · LOSSY
-- [ ] `ullman-2012-theory-learning-stochastic-search-language-of-thought.md` — rule-induction · M · 2012
+- [x] `ullman-2012-theory-learning-stochastic-search-language-of-thought.md` — rule-induction · M · 2012
 - [ ] `abel-2016-near-optimal-behavior-approximate-state-abstraction.md` — rl-planning · M · 2016
 - [ ] `dasgupta-2017-where-do-hypotheses-come-from.md` — rule-induction · M · 2017
 - [ ] `minton-1990-quantitative-results-utility-explanation-based-learning.md` — rule-induction · R · 1990 · LOSSY

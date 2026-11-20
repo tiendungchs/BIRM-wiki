@@ -156,6 +156,7 @@ All **(brainstorm)**.
 - **[[wiki/concepts/explanation-based-generalization.md]]** — the two 1980s routes to a new rule, opposite on evidence. EBG lights a rule from one example and a proof, and needs a domain theory. Marginal attribution lights a schema from contingency statistics over many activations, and needs none.
 - **[[wiki/entities/hidden-state-inference-remapping.md]]** — two triggers for minting a hidden state. There a new latent cause is posited when the observations are better explained by one, under a Chinese Restaurant Process prior. Here a synthetic item is minted when an unreliable schema is locally consistent, with no prior and no likelihood.
 - **[[wiki/concepts/latent-graph-discovery.md]]** — an early end-to-end attempt at that page's problem from an agent's own actions: action-labelled edges (schemas) found by contingency, and hidden nodes (synthetic items) added when observed nodes cannot explain an edge's reliability.
+- **[[wiki/entities/stochastic-theory-search.md]]** — the opposite trigger for a new concept: a synthetic item is minted when a schema's own failure statistics call for a hidden condition, while a blank predicate there is minted inside a randomly proposed law and kept only if the theory's score rises. There the concept is defined by the law that uses it; here the item is defined by the schema that needs it.
 
 ---
 
