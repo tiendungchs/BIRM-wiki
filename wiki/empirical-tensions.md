@@ -25,7 +25,7 @@ The ladder is a **priority order, not a quality order**: L0 before L1 before L2,
 | T9 | Are installed priors unitary modules or bundles of independently violable constraints? | `L1` | `LEANING` | 1 | [[wiki/tensions/t009.md]] |
 | T10 | Is an innate prior architecturally necessary, or just knowledge delivered early? | `L1` | `LIVE` | 2 | [[wiki/tensions/t010.md]] |
 | T11 | Is an installed prior a hard constraint or a strong default? | `L1` | `LEANING` | 3 | [[wiki/tensions/t011.md]] |
-| T12 | Are the conceptual primitives of infancy installed, or learned from sensorimotor prediction in the first months? | `L0` | `LIVE` | 5 | [[wiki/tensions/t012.md]] |
+| T12 | Are the conceptual primitives of infancy installed, or learned from sensorimotor prediction in the first months? | `L0` | `LIVE` | 6 | [[wiki/tensions/t012.md]] |
 | T13 | Is long-term potentiation the mechanism behind behavioural learning? | `L4` | `LEANING` | 2 | [[wiki/tensions/t013.md]] |
 | T14 | Are structured representations real, or emergent descriptions of sub-symbolic processes? | `L0` | `LIVE` | 1 | [[wiki/tensions/t014.md]] |
 | T15 | Is training data a design lever or an anchor? | `L0` | `LIVE` | 4 | [[wiki/tensions/t015.md]] |

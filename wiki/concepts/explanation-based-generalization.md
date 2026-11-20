@@ -157,6 +157,7 @@ Read against [[wiki/concepts/abstraction-graph.md]]. Under that page's rules thi
 - **[[wiki/concepts/inductive-bias.md]]** — the paper's dividing line between two kinds of learner. A similarity-based learner needs an inductive bias (a restricted `H`) to make its leap. EBG replaces the bias with a domain theory and needs no leap. That moves the cost from `H`'s capacity to the theory's coverage, and the combined methods pay both.
 - **[[wiki/entities/lisa.md]]** — the rival account of the same human data. Ahn et al. 1992 argue there that explanation-based learning is structure mapping between an instance and loose background schemas, not a separate mechanism. Winston's ANALOGY, explaining by annotated precedents, is the 1986 form of that position: step 1 without step 2.
 - **[[wiki/entities/dreamcoder.md]]** — the inductive counterpart of library growth. DreamCoder abstracts a primitive from refactorings shared across many solved programs and keeps it only if it raises the posterior. EBG compiles one proof into a rule and has no acceptance test. DreamCoder has the utility check that EBG lacks.
+- **[[wiki/entities/schema-mechanism.md]]** — the empirical route to a new rule in the same decade: a schema is lit from contingency statistics over many activations, one item per spinoff, with no domain theory. EBG lights a rule from one example and a proof, and needs the theory.
 
 ---
 
