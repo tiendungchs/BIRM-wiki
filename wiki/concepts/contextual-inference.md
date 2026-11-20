@@ -171,6 +171,25 @@ Two things this adds that no other source on this page supplies.
 
 ---
 
+## Allocation has a lesion profile, and its loss is averaging
+
+Gershman, Blei & Niv 2010 run this page's machinery on Pavlovian conditioning ([[wiki/entities/latent-cause-model.md]]): a Chinese Restaurant Process over latent causes of `(reinforcement, cue, context)` trials, inferred by particle filter. Its addition is a manipulation of the allocation half alone.
+
+| Manipulation | Model | Behaviour reproduced |
+|---|---|---|
+| Intact, `α = 0.1` | extinction in context B gets a new cause | ABA and ABC renewal; a context change attenuates latent inhibition |
+| `α = 0` from before training (hippocampal lesion) | every trial in one cause, so the phases average | no ABA renewal (Ji & Maren 2005); latent inhibition context-independent (Honey & Good 1993) |
+| `α = 0` before about postnatal day 22, `0.1` after | only phases arriving after the switch can split | renewal and context-dependent latent inhibition return only when the *second* phase falls after maturation (Yap & Richardson 2005, 2007) |
+
+Two consequences for this page.
+
+1. **Losing allocation is not a retrieval failure; it is averaging.** Expression and updating still run, over one cause, so extinction becomes a change to the stored state. Every change becomes proper learning, and apparent learning is no longer available.
+2. **The allocation trigger has no prediction-error term.** The rival, Redish et al. 2007's prototype threshold lowered by tonic negative prediction error, fails on latent inhibition, where the context change comes with positive error (`T23`).
+
+Caveat: `α = 0` ↔ lesion is fitted to qualitative patterns, and the authors report that earlier fornix and neurotoxic hippocampal lesions spared renewal.
+
+---
+
 ---
 
 ## The failure mode of a broken responsibility signal is confident intrusion, not chance
@@ -251,3 +270,4 @@ The human match is the `A–B` / `A–C` paired-associate design: prefrontal dam
 - **[[wiki/concepts/structural-learning.md]]** — the rival decomposition of this page's own data, and the direct answer to its "the contexts are atoms" open problem: ±60° visuomotor rotations read as two settings of one continuous metaparameter on a learned subspace rather than as two allocated contexts, evidenced by an exploration anisotropy — variance compressed orthogonal to the structure, and search running *along* it even on off-structure probes — that an exchangeable atom has no way to express (Braun et al. 2009, [[wiki/empirical-tensions.md]] T350).
 - **[[wiki/concepts/higher-order-interactions.md]]** — the multi-membership generalisation of this page's prior **(brainstorm)**: the Chinese Restaurant Process assigns each moment to one context; its exchangeable sibling, the Indian Buffet Process, lets one observation belong to several latent groups at once, i.e. a prior over hypergraph incidence (Battiston et al. 2020, §IV.2.2).
 - **[[wiki/concepts/storage-retrieval-strength.md]]** — the proper/apparent split in 1955 form: habit strength (all conditioned elements) against response strength (the conditioned fraction of the currently available elements), with spontaneous recovery explained by context and no memory change in both accounts. The context process differs: this page infers it as a posterior, Estes samples it at random.
+- **[[wiki/entities/latent-cause-model.md]]** — this page's machinery in Pavlovian conditioning, and the only instance that ablates the allocation half alone: with the Chinese Restaurant Process concentration set to zero, expression and updating run over one cause, so renewal disappears and latent inhibition stops depending on context, matching hippocampal-lesion and immature-rat data.
