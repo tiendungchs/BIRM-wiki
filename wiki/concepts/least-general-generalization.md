@@ -97,7 +97,7 @@ The algorithm terminates because each replacement strictly lowers the number of 
 
 ## Connections
 
-- **[[wiki/concepts/abstraction-graph.md]]** — turns that page's "meta-graph = lowest common lit ancestor" conjecture into an operation on the subsumption fragment of its generality order. It names the generaliser of its Fidelity row as anti-unification with co-reference kept. Its infinite chains show that depth on the generality axis cannot be a step count.
+- **[[wiki/concepts/abstraction-graph.md]]** — turns that page's "meta-graph = least general common lit generalisation" conjecture into an operation on the subsumption fragment of its generality order. It names the generaliser of its Fidelity row as anti-unification with co-reference kept. Its infinite chains show that generality cannot be a step count.
 - **[[wiki/concepts/program-induction.md]]** — the bottom-up, specific-to-general route to a clause, which the family's inductive-logic-programming member searches top-down. It also supplies a selection rule (least generality) that is not description length.
 - **[[wiki/entities/ilp-arc-synthesizer.md]]** — the opposite end of that system's clause-length dial: FOIL adds literals from the general end, while the LGG is the most specific clause covering all positives. That system's manufactured negatives are what the LGG lacks to stop anywhere short of the full intersection.
 - **[[wiki/concepts/schema-assimilation.md]]** — the formal version of "a schema is the intersection that comparing two analogs exposes": minimal and unique. It differs from LISA's induction by deleting unshared content rather than down-weighting it.

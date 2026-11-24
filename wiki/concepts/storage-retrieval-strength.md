@@ -100,7 +100,7 @@ Descendants named by the source: Bower 1972's encoding variability (context sele
 |---|---|
 | High `S`, low `R` (the old phone number) | Yes. A deep node whose write context does not overlap the present cue loses the relative completion to a rival deep in the present context |
 | Low `S`, high `R` (the hotel room) | Yes. A shallow fast-store fact, its whole context in the cue, with no rival |
-| Storage growth retarded by high `R` | Yes. This is "depth moves on error" in graded form: an easy read writes little |
+| Storage growth retarded by high `R` | Yes. This is the abstraction graph's "every read writes, by its shortfall": an easy read writes little |
 | Relearning savings | Yes, because refutation never deletes there. Estes's failure case (an overwritten element) does not arise |
 | A retrieval cap | Partly. The normalisation (shallowest basins fall below noise) is on the read side, as here. Whether it is per cue set or global is not stated |
 | Retrieval-induced forgetting | Only if the write at a read is signed against rivals in the cue set. The page says suppression is "what the write does with context" and does not say a read writes |
