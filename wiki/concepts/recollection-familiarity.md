@@ -9,6 +9,8 @@
 > **Third source.** Sauvage, Fortin, Owens, Yonelinas & Eichenbaum 2008, *Recognition memory: opposite effects of hippocampal damage on recollection and familiarity*, Nat. Neurosci. 11(1):16–18 (`raw/sauvage-2008-recognition-memory-opposite-effects-hippocampal-damage-recollection-familiarity.md`). Author manuscript from PubMed Central, brief communication. Supplementary Methods and Supplementary Fig. 1 (the regressions) are links only. Same lab and lesion method as Fortin et al. 2004, with Yonelinas. See the associative-recognition section below.
 >
 > **Fourth source.** Kirwan, Wixted & Squire 2010, *A demonstration that the hippocampus supports both recollection and familiarity*, PNAS 107(1):344–348 (`raw/kirwan-2010-hippocampus-supports-both-recollection-familiarity.md`). PubMed Central full text. Supplementary Information (correction formula, model fits, patient magnetic resonance images) is a link only. Squire/Wixted lab, Position A's camp in `T407`, so not independent of that position. See the human butcher-on-the-bus section below.
+>
+> **Fifth source.** Wixted & Squire 2008, *Constructing receiver operating characteristics (ROCs) with experimental animals: Cautionary notes*, Learn. Mem. 15(9):687–690 (`raw/wixted-2008-constructing-rocs-experimental-animals-cautionary-notes.md`). Journal full text, commentary. In-text citations are stripped in the clip (author names and years missing), so cited studies are described, not named. Squire/Wixted lab, Position A's camp. See the method section below.
 
 Why this earns a page. The wiki uses the recollection/familiarity split in at least six places and never states it. [[wiki/entities/esbn.md]] gets it from ablating one scalar. [[wiki/entities/bb-model.md]] gets it from a Papez lesion. [[wiki/concepts/key-value-memory.md]] reads familiarity as a key match. [[wiki/entities/posterior-cingulate-cortex.md]] assigns it to a subregion, and [[wiki/entities/hippocampal-prefrontal-channel.md]] says prefrontal damage spares it. This is the source that put the split on anatomy, and the debate that followed shows which parts are measured.
 
@@ -21,6 +23,7 @@ Why this earns a page. The wiki uses the recollection/familiarity split in at le
 | Dual-process signal detection | `P("old" \| studied) = R + (1 − R)·P(f > c)`, `P("old" \| new) = P(f₀ > c)`; `R` is a threshold recollection probability, and `f`, `f₀` are equal-variance Gaussian familiarity values separated by `d′`. On the receiver-operating-characteristic (ROC) curve, `R` sets the y-intercept and `d′` sets the curvature | Yonelinas 1994; used in the Yonelinas et al. commentary. The equation is the standard form and is **not printed in the source** |
 | Unequal-variance signal detection (the single-process rival) | `f₀ ~ N(0, 1)` for new items, `f ~ N(d′, V_old)` for old items, with `V_old > 1`. The z-transformed ROC is a line with slope `1/√V_old < 1`. Asymmetry then comes from the extra variance of old items, with no threshold term | Macmillan & Creelman 1991, as used by Fortin et al. 2004. Only `V_old > V_new = 1` is printed in the source. The slope relation is standard |
 | Remember/know correction | "Know" responses are only possible when recollection fails, so `F = P(K) / (1 − P(R))`. Raw know rates underestimate familiarity | The constraint is stated in the source (Yonelinas et al.; authors' response). The correction formula is standard |
+| Criterion-shift ROC validity | Points from separate bias conditions trace one ROC only if sensitivity is equal across conditions and only the criterion `c` moves. Not testable from the points without assuming a model | Wixted & Squire 2008 (method section below) |
 | Cue direction | Recall = retrieve an item from a context cue. Recognition = retrieve the context from an item cue | Hasselmo & Wyble 1997 model, cited by Mayes et al. A "biochemical lesion" in that model disrupts recall and spares recognition, with no familiarity term at all |
 
 ---
@@ -142,7 +145,7 @@ Two further readings in the source:
 | Lesion confined to the hippocampal formation, subiculum included | Hippocampus only. Subiculum spared. Partial (mean 42%) |
 | Histologically verified, no ischaemia | Met (radiofrequency, reconstructed sections) |
 | Item **and** associative recognition in the same subjects | Item recognition only |
-| Bias-corrected estimates | The ROC comes from criterion shifts induced by payoff and effort across sessions. Whether that counts as bias-corrected is the Wixted & Squire 2008 / Eichenbaum 2008 exchange, queued in wave 35. Verdict pending those ingests |
+| Bias-corrected estimates | The ROC comes from criterion shifts induced by payoff and effort across sessions. Wixted & Squire 2008 (method section below): not shown, since accuracy constancy across the payoff/effort levels was never tested. Unmet for now; Eichenbaum 2008's reply pending |
 | Outcome shape | Position B's: familiarity at control level, recollection to zero |
 
 **(brainstorm) The strength-matched control is the instrument machine ablations lack.** An ablation that lowers accuracy and changes the shape of a hit/false-alarm curve may only be weakening the model generically. Fortin's fix carries over directly:
@@ -156,7 +159,7 @@ Neither of the wiki's machine dissociations has this control:
 - [[wiki/entities/esbn.md]]'s confidence-scalar ablation splits tasks into ones it breaks and ones it leaves untouched. Nobody has checked whether a weakening matched for accuracy would break the same tasks.
 - The two-budget protocol on [[wiki/entities/perirhinal-cortex.md]] compares an ablated model only against an intact one.
 
-**(brainstorm) A payoff-swept ROC needs no confidence output.** An agent with no confidence report can still yield an ROC. Vary the reward ratio and action cost across episodes and read off one hit/false-alarm pair per level. This is the same machinery as the bias levels here, so it inherits the same open question about whether it is bias-corrected (above).
+**(brainstorm) A payoff-swept ROC needs no confidence output.** An agent with no confidence report can still yield an ROC. Vary the reward ratio and action cost across episodes and read off one hit/false-alarm pair per level. This is the same machinery as the bias levels here, so it inherits the same validity condition: sensitivity must not change with the payoff. The method section below gives the machine check.
 
 ---
 
@@ -198,7 +201,7 @@ Fortin et al. 2004 tested single items. Sauvage et al. test pairs, in a design w
 |---|---|
 | Accuracy test vs the reported means | 68 ± 2% vs 62 ± 1% (s.e.m., n = 7 and 8) gives `t` ≈ 6 / √(2² + 1²) ≈ 2.7 (P ≈ 0.02), not the reported `t₁₃` = 1.14. Either the error terms are not s.e.m. or the test is misreported. The "same accuracy, different strategy" claim rests on this number |
 | Linearity of the control ROC | A null quadratic term at n = 7 (P = 0.225), backed by a significant z-ROC curvature (P = 0.009) |
-| Bias correction | Same criterion-shift ROC as Fortin et al. 2004. Pending Wixted & Squire 2008 / Eichenbaum 2008 |
+| Bias correction | Same criterion-shift ROC as Fortin et al. 2004, so the same critique applies (Wixted & Squire 2008, method section below). Their review puts linear associative ROCs as unusual in humans. Reply pending |
 | Unitization | Inferred from the shape, not measured. No test of single-element memory after the lesion |
 
 **Against `T407`'s `Closes when`.**
@@ -208,7 +211,7 @@ Fortin et al. 2004 tested single items. Sauvage et al. test pairs, in a design w
 | Lesion confined to the hippocampal formation, subiculum included | Partial (38%). Subiculum not reported in the clip. Medial geniculate nicked in 2 rats |
 | Histologically verified, no ischaemia | Met (radiofrequency, reconstructed extent) |
 | Item **and** associative recognition in the same subjects | Associative only. Fortin et al. 2004 supply item recognition with the same lab and lesion method, but in **different rats** |
-| Bias-corrected estimates | Pending, as for Fortin et al. 2004 |
+| Bias-corrected estimates | Unmet for now, as for Fortin et al. 2004 |
 | Outcome shape | Neither position as the row states them. A predicts familiarity falls with recollection; it **rises**. B predicts familiarity at control level; it rises from zero. A rise needs a familiarity source outside the hippocampus, so the result is against A and consistent with B plus a strategy shift |
 
 **What this changes on this page.**
@@ -272,7 +275,7 @@ Machine reading: a model whose relational store is ablated may keep its accuracy
 | What "source" covers | One binary attribute (indoor/outdoor imagery), tested 1–2 min after study. Low source confidence does not rule out recollecting other details. The dual-process `R` does include them, and it also falls |
 | Lesion | Hypoxic/ischaemic, MRI only. This is the pathology Position B blames for hidden extra-hippocampal damage (`T407`) |
 
-**Rat ROCs, as the authors read them.** Fortin et al. 2004 and Sauvage et al. 2008 mean either that rats differ from humans here, or that the criterion-shift ROC violates the assumptions of ROC analysis (Wixted & Squire 2008, queued in wave 35).
+**Rat ROCs, as the authors read them.** Fortin et al. 2004 and Sauvage et al. 2008 mean either that rats differ from humans here, or that the criterion-shift ROC violates the assumptions of ROC analysis (Wixted & Squire 2008, method section below).
 
 **Against `T407`'s `Closes when`.**
 
@@ -293,6 +296,61 @@ It complements Sauvage's opposite-direction signature: that one needs a task on 
 
 ---
 
+## The method question: is a payoff-shifted ROC bias-corrected? (Wixted & Squire 2008)
+
+Critique of the odour procedure behind Fortin et al. 2004 and Sauvage et al. 2008, from Position A's lab (`T407`). The authors' reply (Eichenbaum, Sauvage, Fortin & Yonelinas 2008) is the next ingest; until then this section carries only the critique.
+
+**The validity condition.** An ROC built from separate bias conditions is valid only if sensitivity (e.g. `d′`) is the **same at every bias level**, so that only the criterion moves. Whether it is cannot be read from the hit/false-alarm pairs without assuming a model. Memory, modulated by bias, and a non-memory factor (motivation, attention) give the same points. Testing it needs an assay independent of the ROC.
+
+**Why the rat ROCs draw suspicion: base rates.**
+
+| Claim | Source's evidence |
+|---|---|
+| Linear old/new ROCs are near-absent | From 1958 to 2007, across words, pictures, faces; young, old and amnesic subjects; rats, pigeons and humans; and delay, study-time and list-length manipulations: none until the odour procedure |
+| Weak memory gives a **symmetric curvilinear** ROC, however strength is lowered | Every other study of retention interval finds a curvilinear ROC at long delays. Fortin's controls instead **straightened** at 75 min. The symmetric curvilinear shape is what Fortin's *lesioned* rats showed at 30 min |
+| Associative ROCs are curvilinear | A review of 13 associative-recognition studies fits curvilinear better than linear, plus 6 new ROCs, all curvilinear. The 2 labs whose early reports suggested linear associative ROCs have since reported 15 more, all curvilinear. So Sauvage's linear control ROC is "less exceptional" than Fortin's, but still unusual |
+| The rival model has no process estimates | Unequal-variance signal detection accepts that two processes contribute. It cannot separate them from an ROC: it returns strength and variance, and strength is a joint function of both. It cannot produce a linear ROC |
+
+**Variables that changed with bias level in the odour procedure.**
+
+| Variable | How it varied | Prior evidence that it moves accuracy, not only bias | Caveat (source's own) |
+|---|---|---|---|
+| Differential outcomes | Correct "old" and correct "new" paid different amounts (e.g. 3 pieces in a shallow cup vs ¼ piece in a deep cup) | Differential outcomes effect: delayed matching-to-sample improves when each sample predicts its own reward, including unequal reward **probabilities** (1.0 vs 0.2). One study finds a gain even when the outcome is not predictable at sample time | The classic effect needs the outcome to be predictable at sample. In the odour procedure the bias condition is revealed only after the list |
+| Reward accessibility (effort) | The 2 most liberal conditions put the "new" reward at the bottom of a deep cup | Making an animal work harder for reward changes accuracy. Proposed route: a deep cup lowers the rat's willingness to sample the test odour carefully, so it goes to the easier cup | In both rat studies, the controls' 2 deep-cup points lie **closer to the chance diagonal** than the other 3. Eyeballed from the figures; no test reported |
+| Total reward per session | Food earned for correct answers was much higher in some conditions | A signalled large reward raises delayed matching accuracy over a small one (motivation at test) | — |
+
+General caveat from the source: those studies use a few stimuli repeated over many sessions, whereas the odour task uses a new 10-odour list per session, so none of them shows which variable acted here. The claim is only that unequated variables known to move accuracy elsewhere were not held constant across bias levels. The same requirement applies to human bias-manipulated ROCs.
+
+**The inference runs both ways (patient Jon).** A bilateral hippocampal patient tested on pictures gave the first linear old/new ROC in the human literature. Read with the rats' dual-process model, that means recollection-only responding: the hippocampal lesion removed **familiarity** and spared recollection, the opposite of Fortin and Sauvage. That study's authors read the linear ROC as an idiosyncratic strategy for weak memory, i.e. an artefact. Wixted & Squire propose the same reading for the rat ROCs. Jon is one of the three developmental cases of Vargha-Khadem et al. 1997 (Clinical anchors; identification is general knowledge, not in the clip).
+
+**Two proposed tests.**
+
+1. **Base-rate bias.** Equal reward for correct "old" and "new"; move the criterion by test composition instead (80% old / 20% new for a liberal criterion, the reverse for a conservative one). If the ROC is still linear, it reflects memory, though the rat/human difference stays unexplained.
+2. **Accuracy check inside the existing procedure.** Hold the bias fixed and vary only one factor. Both cups deep vs both shallow; both rewards small vs both large. If accuracy changes, that factor must be equated across bias levels before an ROC is built.
+
+**Checks on the critique.**
+
+| Issue | Status |
+|---|---|
+| Evidence that accuracy varied | None measured. The deep-cup observation is visual; the mechanisms come from other procedures, which the source concedes are dissimilar |
+| Same procedure, both shapes | Under the same five bias conditions, Fortin's controls gave a curvilinear ROC at 30 min and a linear one at 75 min, and Sauvage's lesioned rats a curvilinear one (sections above). A confound fixed to the bias levels would have to interact with delay and lesion to produce this. The critique does not address it. The reply makes this argument (next ingest) |
+| Base-rate claims | From the critics' camp. Citations are stripped in the clip, so the counts (13 + 6, 15) cannot be traced here |
+| Reach | Only the payoff/effort ROCs (Fortin, Sauvage). The confidence ROCs of Kirwan et al. 2010 and of Bowles et al. 2007 ([[wiki/entities/perirhinal-cortex.md]]) are outside it, although the base-rate argument (linear ROCs are rare and suspect) also bears on NB's straightened ROC |
+
+**Against `T407`'s `Closes when`.** The bias-corrected clause stays **unmet** for both rat studies as of this ingest. Neither proposed test has been run on either study. The reply's counter-argument is pending.
+
+**(brainstorm) A payoff sweep on an agent can change how much evidence it gathers.** The deep-cup mechanism is an information-sampling one: when one response is costly, the animal samples the stimulus less carefully. An RL agent with a learned sampling policy (recurrent steps, glimpses, retrieval calls) can do the same, so its sensitivity can drift with the payoff. Rules for a machine ROC:
+
+| Readout available | Bias sweep | Confound present? |
+|---|---|---|
+| Exposed scalar (match score, logit) | Move the threshold on the scalar after the fact | No. One forward pass per item; sensitivity is fixed by construction |
+| Policy only, fixed compute | Sweep payoff or base rate across episodes | Possible if each payoff level is trained in, since the encoder can then differ per level. Freeze the encoder, or sweep base rate |
+| Policy with adaptive compute or sampling | Sweep **base rate** at equal payoff (test 1), and log compute or samples per bias level | Yes for payoff sweeps. Compute or samples that change with bias level mean sensitivity changed |
+
+The logged-compute check is the machine form of Wixted & Squire's independent assay: it measures the non-memory factor directly, which the rat procedure could not.
+
+---
+
 ## Clinical anchors
 
 | Case or group | Pattern |
@@ -304,6 +362,7 @@ It complements Sauvage's opposite-direction signature: that one needs a task on 
 | Mammillary-region tumours (Vann & Aggleton 2004, reviewing; Kapur et al. 1998) | Delayed recall worst; recall worse than recognition; **source and context judgements impaired**. Two cases with mammillary bodies obliterated and little thalamic damage: mild to moderate recall deficits, recognition largely intact, "not amnesia" |
 | Anterior thalamic infarct (Schnider et al. 1996) | Recognition marred by false positives; normal with nonsense words and designs, where context cannot help |
 | Three developmental hippocampal cases (Vargha-Khadem et al. 1997) | Episodic amnesia with relatively preserved recognition and near-normal semantic learning |
+| Patient Jon, one of those three (Wixted & Squire 2008, citing an ROC study; method section above) | The first linear old/new ROC in the human literature, for pictures. Read with the dual-process model, recollection-only responding, i.e. familiarity lost after a hippocampal lesion. Its own authors read it as a weak-memory strategy artefact |
 | Five hypoxic/ischaemic hippocampal patients, MRI-only lesion estimate (Kirwan et al. 2010; section above) | High-confidence recognition without source is **not** more common than in controls. Familiarity and recollection both fall. On the dual-process fit, recollection falls more than in strength-matched controls |
 | Patient EP (Hamann & Squire 1997) | Chance recognition with intact priming. Familiarity is therefore not priming |
 | Thalamic infarct at the internal medullary lamina, sparing mediodorsal, anterior nuclei and mammillothalamic tract (Witter & Van der Werf) | The reverse: impaired face recognition, spared visual association learning |
@@ -345,7 +404,7 @@ It complements Sauvage's opposite-direction signature: that one needs a task on 
 ## Open problems
 
 - **No recording separates the two streams' cargo.** The decomposition rests on lesion double dissociations and on c-*fos*, a coarse activity marker. Bures & Fenton argue the c-*fos* decrement could be habituation, not recognition.
-- **Recognition in animals cannot be assigned to a process.** Mumby: rats may solve delayed non-match to sample by whichever strategy their lesion leaves. A&B concede that no independent test shows when an animal is using recollection. Fortin et al. 2004 (section above) are a first attempt: an ROC with an intercept in rats, which a hippocampal lesion removes. Whether criterion shifts induced by payoff license the process reading is pending the Wixted & Squire 2008 / Eichenbaum 2008 ingests. Sauvage et al. 2008 turn Mumby's objection into a result: on associative recognition, lesioned rats reach similar reported accuracy by familiarity where controls use recollection. The accuracy test does not reproduce from the reported means (section above). Kirwan et al. 2010 add the species question: the same lesion question in humans, measured with confidence ROCs, gives Position A's shape. Either rats differ, or the criterion-shift ROC is not valid.
+- **Recognition in animals cannot be assigned to a process.** Mumby: rats may solve delayed non-match to sample by whichever strategy their lesion leaves. A&B concede that no independent test shows when an animal is using recollection. Fortin et al. 2004 (section above) are a first attempt: an ROC with an intercept in rats, which a hippocampal lesion removes. Whether criterion shifts induced by payoff license the process reading is contested: Wixted & Squire 2008 name three unequated variables (differential payoff, effort, total reward) and two tests, neither run (method section below). The reply is pending. Sauvage et al. 2008 turn Mumby's objection into a result: on associative recognition, lesioned rats reach similar reported accuracy by familiarity where controls use recollection. The accuracy test does not reproduce from the reported means (section above). Kirwan et al. 2010 add the species question: the same lesion question in humans, measured with confidence ROCs, gives Position A's shape. Either rats differ, or the criterion-shift ROC is not valid.
 - **Unitization is inferred, never measured.** The compensatory-chunking reading of Sauvage et al. 2008 needs a test of single-element memory in the same lesioned rats. A unitized code predicts that it fails.
 - **Episodic memory has no rat assay.** Clayton & Dickinson 1998's what–where–when test exists for scrub jays only. Rat "recollection" results are spatial or scene results, and Burwell & Eichenbaum, Bures & Fenton, and Whishaw all object to treating space as a proxy for episodes.
 - **The human perirhinal boundary is uncertain** (Graham & Hodges), so human perirhinal cases cannot yet test the familiarity half. Bowles et al. 2007 use a volumetric protocol and find one case. The resection is partial and unilateral and also takes amygdala, temporal pole and entorhinal cortex, so it cannot say which of perirhinal or entorhinal cortex carries the signal.
