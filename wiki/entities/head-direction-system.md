@@ -11,6 +11,8 @@
 > **Fourth source.** Dale & Cullen 2017, *The ventral posterior lateral thalamus preferentially encodes externally applied versus active movement*, Cereb. Cortex 29(1):305–318 (`raw/dale-2017-ventral-posterior-lateral-thalamus-encodes-externally-applied-vs-active-movement.md`). Primary data: 42 vestibular neurons in the ventral posterior lateral thalamus (`VPL`) of 2 macaques. It covers the **posterior** pathway, not the heading chain. Cullen lab, so it does not check the monkey vestibular-nucleus results in Cullen & Taube 2017 independently. Equations and figures are images in the clip.
 >
 > **Fifth source.** Dugué, Tihy, Gourévitch & Léna 2017, *Cerebellar re-encoding of self-generated head movements*, eLife 6:e26179 (`raw/dugue-2017-cerebellar-re-encoding-self-generated-head-movements.md`). Primary data: 86 units in caudal cerebellar vermis (lobules IX–X, nodulus/uvula) of 16 freely moving rats, with a head-mounted inertial sensor. Independent of the Taube and Cullen labs (Léna lab, Paris). It records the cerebellar stage on the heading input path, not heading cells. Figures and videos are images in the clip.
+>
+> **Sixth source.** Pak, Aarse, Zhu, Noel, Carrillo Segura, Fenton & Angelaki 2026, *Active locomotion predictively rescues head direction attractor dynamics in head-fixed mice*, bioRxiv 10.64898/2026.01.12.698940 v1, preprint, not peer-reviewed (`raw/pak-2026-active-locomotion-rescues-head-direction-attractor-dynamics-head-fixed-mice.md`). Primary data: Neuropixels 2.0 in anterodorsal thalamus, 9 mice, 359 heading cells (11–40 simultaneous). Independent of the Taube and Cullen labs (Angelaki lab). Equations are images in the clip; 2 figure images are placeholders, captions present.
 
 Why this earns a page. "Head direction" appears on ~45 wiki pages. The circuit is covered node by node: the fly ring ([[wiki/entities/fly-central-complex.md]]), the mammillary generator ([[wiki/entities/mammillary-bodies.md]]), the thalamic manifold ([[wiki/entities/anterior-thalamic-nuclei.md]]) and the cortical stabiliser ([[wiki/entities/retrosplenial-cortex.md]]). No page covers the system end to end, and none asks what rides its input wire. This source does both. The second question is `T408`.
 
@@ -193,6 +195,71 @@ The ring is supposed to hold its state with zero velocity input. Test: rotate a 
 
 ---
 
+## Head-fixed and still: the ring loses its shape, and movement restores it before it starts (Pak et al. 2026)
+
+The same contrast loss in a second species, a second lab and a population read-out. Mice forage in four conditions, and the same cells are tracked across them:
+
+| Condition | Head-on-body motion | Vestibular rotation | Abbreviation |
+|---|---|---|---|
+| Real arena, light / dark | Free | Full | RL / RD |
+| Real arena, head fixed to a wheeled carriage | None (pitch, roll, yaw) | Yaw, from whole-body turning | RL-Hfix |
+| 2-D virtual reality on a ball, head on a yaw bearing | Yaw only; pitch and roll fixed | Yaw | VR-YawFree |
+| Same, bearing clamped | None | **None**: a turn is made by running obliquely on the ball, which rotates the scene | VR-YawFix |
+
+Read-outs: pairwise Kendall `τ` between heading cells (20-ms bins); Isomap embedding (5-D) plus persistent homology, with the ring scored by the length of the `H1` bar; an **off-manifold index** = fraction of samples whose radius from the manifold centre falls below a threshold (0 = on the ring, 1 = at the centre).
+
+### Single cells pass, the population fails
+
+| Comparison | Single-cell tuning | Population |
+|---|---|---|
+| RL → VR-YawFree | 84% of cells stay heading cells (RL → RD: 89%). Peak rate (`p` = 0.02) and Rayleigh length (`p` = 0.006) **higher** in VR | Pairwise `τ` weaker than RL (`p` = 0.008) and RD (`p` = 0.01); RL vs RD n.s. Pairs **remap**: strongly correlated pairs become weak or anti-correlated (`p` = 1.1e-6). `H1` bar absent; off-manifold index higher (`p` = 0.009) |
+| RL → RL-Hfix (real room, no VR) | Still-state peak rate not different from RL; running sharpens tuning only with the head restrained (Fig. S4) | Same pattern: weaker `τ` (`p` = 0.008), remapping (`p` = 1e-4), off-manifold index higher (`p` = 0.0002). So the cause is head fixation, not the virtual world |
+| VR-YawFree → VR-YawFix | Tuning lost (peak `p` = 3e-9; Rayleigh `p` = 9e-26) | No ring in either state (5 sessions, Fig. S6) |
+
+### The failure is confined to immobility
+
+| Test | VR-YawFree | RL-Hfix | RL (head free) |
+|---|---|---|---|
+| `H1` length, stationary vs running | Shorter when still (`p` = 0.002, n = 15 sessions) | Shorter (`p` = 0.01) | n.s. (`p` = 0.13–0.45) |
+| Decoding error, stationary vs running | Larger (`p` = 6e-5) | Larger, n.s. (`p` = 0.057) | n.s. |
+| Pairwise `τ` | Reduced only when still (`p` = 2.4e-4); while running equal to RL (`p` = 0.21) | Reduced when still vs running and vs RL still (`p` = 0.007 each) | Stable |
+| Off-manifold index vs `Δτ` (run − still), per session | Correlated (`p` = 0.03) | `r` = 0.70 (`p` = 0.04) | `r` = 0.11, n.s. |
+| Mean heading-cell rate | Unchanged | Unchanged | — |
+
+**What moves the population off the ring** (220 stationary epochs). As the manifold radius falls, cells preferring the current heading (±45°) fire less and the other cells fire more (radius–gain correlation, preferred vs non-preferred, `p` = 2e-23; RL-Hfix `p` = 3e-10). That is the 2014b signature (peak down, background up), seen here as the population state moving to the ring's centre.
+
+### What rescues it
+
+| Epoch (thresholds 4 cm/s, 20°/s) | Ring |
+|---|---|
+| Still | Off-ring |
+| Rotation only (heading changes) | Restored (VR `p` = 0.004; RL-Hfix `p` = 0.003) |
+| **Running without rotation (heading constant)** | Restored (VR `p` = 0.002; RL-Hfix `p` = 2e-5). The authors call it further from the still state than rotation-only, on the two `p`-values alone |
+| Running + rotation | Reference (most ring-like) |
+
+- Across a 4 × 4 grid of speed and angular-velocity thresholds, the ring tracks **linear speed** more than angular velocity.
+- **Timing.** On 25 still-to-run transitions with heading held (azimuth circular standard deviation < 2° for 1.5 s), the manifold radius rises **~550 ms before running starts** (cross-correlation lag). The transitions were selected for an off-ring start (radius < 0.3) and a significant cross-correlation.
+- **The rescue needs a vestibular channel.** In VR-YawFix running does not restore the ring.
+
+**The authors' account.** (i) Head fixation removes pitch and roll, so the network loses a gravity anchor (otolith-impaired animals have unstable heading; tilt tuning exists). (ii) An efference copy of the coming locomotor command, or a prediction of its reafference, stabilises the ring. Motor signals are "stabilizing inputs", not drivers. (iii) A ring model (100 heading cells, 101 velocity cells, Gaussian recurrence, global inhibition, landmark input) reproduces the still-state effects when the recurrent weights are **shuffled and excitation raised** during stillness. The discussion calls this "weakening" the recurrence. The switch is imposed by hand, so the model shows that a recurrence change is sufficient; it says nothing about what drives it.
+
+**What this changes on this page.**
+
+| Earlier reading | After Pak et al. 2026 |
+|---|---|
+| 2014b: contrast falls when the velocity input is removed | Replicated in head-fixed mice. Not seen in head-free mice that stop running, but RL still epochs were split by linear speed only, so head turns at rest are not excluded |
+| (brainstorm, 2014b section) The velocity channel carries the contrast gain; symmetric `LMN` `|ω|` cells are a candidate carrier | Running with **no rotation** restores contrast, better than rotation does. So the gain carrier is not, or not only, angular velocity. A locomotor-state signal is enough |
+| Restraint confound (table above): the effect follows the restraint | Refined: under head fixation it follows **restraint × stillness**. Head-fixed recordings taken during motion (Shinder & Taube 2011's passive rotation, all running epochs here) see a normal ring |
+| Fly and human-fMRI compasses are measured in mismatched setups | A direct mammalian measurement of what head fixation does: the single-cell read-out passes and the population ring fails at rest |
+
+**Weak points.** Preprint. Arousal is not excluded: there is no pupil or neuromodulatory measure, and the ~550-ms lead fits a preparatory-state ramp as well as an efference copy. The Results text says the Isomap input includes non-heading cells, the Methods say heading cells only. VR-YawFix is 5 sessions in two VR worlds. Rotation-only rescue is shown for **active** yaw only. Imposed rotation was not tested, so the experiment does not separate self-generated from imposed motion.
+
+**(brainstorm) The ring has a gain input separate from its velocity input, and the gain input is prospective.** Write the update as `z_t = f(g_t · W z_{t−1} + B a_t + I_t)`, with `a_t` the angular velocity, `I_t` the landmark, and `g_t` a recurrent gain. The data constrain `g_t`. It is high when the head is free, whatever the locomotor state. Under head fixation it is high only when the animal moves or is about to. It is set by linear locomotion as well as rotation, and it rises ~0.5 s before movement. So `g_t` is not a function of `a_t`. A machine reading: an integrator's recurrence can be sharpened by the policy's **pending** action, before any self-motion arrives to integrate. That makes the policy a reader-and-writer of the integrator's gain at `L2`, a wire no model in the wiki has. The data do not say whether `g_t` is one scalar (as in the model's global excitation) or acts on the recurrence per pair, which the pairwise remapping suggests.
+
+**(brainstorm) Two sufficient sources for one stabiliser.** Head-free animals keep the ring at rest; head-fixed ones need movement. So something present only with the head free (graviceptive tilt, head-on-body proprioception, small head movements) and the motor/preparatory signal can each hold `g_t` up, and the ring fails only when both are absent. Same shape as the anchor-plus-velocity redundancy in the lesion table: one target, two inputs, either one enough.
+
+---
+
 ## Head or gaze?
 
 - `NPH` is the oculomotor integrator, its lesion disrupts heading, and it targets regions projecting multisynaptically to presubiculum. So the ascending signal may carry **eye-in-head position** as well as head direction.
@@ -265,6 +332,7 @@ The forward model that decides what counts as self-generated is recalibrated wit
 | Head-fixed or head-restrained | Expected and actual vestibular and proprioceptive feedback disagree |
 | Human fMRI navigation | Supine, head fixed, watching a monitor: **no** active vestibular, motor-efference or proprioceptive signal |
 | Held motionless (rat, head-fixed; Shinder & Taube 2014b) | Heading kept, contrast about halved within ~4 s with a landmark in view. Every motionless setup above (fMRI included) would read the ring in this reduced state |
+| Head-fixed mouse, still vs running (Pak et al. 2026) | Single cells stay tuned; the population leaves the ring at rest and returns ~550 ms before running. A head-fixed population result depends on the locomotor state of the epochs analysed |
 
 **The source's untested prediction.** If the forward model adapts to the immersive setup, heading cells may encode heading **in the reality the subject is immersed in** (a VR world, a dream) rather than in the physical room. That would contradict the assumption that the system holds a fixed real-world heading.
 
@@ -337,6 +405,7 @@ Macaques in darkness. 42 `VPL` neurons, chosen for responding to whole-body yaw 
 | Thalamic `VPL` cancellation (Dale & Cullen 2017) | The perception reader's input is `sensed − â_t` per component, gated by proprioceptive confirmation; a blocked command gives no `−â_t` |
 | Tilt-dependent Purkinje rotation tuning (Dugué et al. 2017) | The input is frame-transformed before integration: `a_t = ĝ_t · ω_t`, a product of a fast and a slow sensor estimate, carried by a population whose units are linear in `ω` with a `ĝ`-dependent axis (brainstorm) |
 | Contrast loss when motionless (2014b) | The velocity channel sets bump **gain** as well as bump shift: `a_t = 0` keeps position and lowers peak-to-background ratio (brainstorm) |
+| Off-ring at head-fixed rest, rescued before running (Pak et al. 2026) | A recurrent gain `g_t` separate from `a_t`, raised by linear locomotion or its preparation as well as by rotation, and held up anyway when the head is free (brainstorm) |
 
 **(brainstorm) Put the forward model on the integrator's input path, not beside it.** Suppose the integrator needs total head motion and the sensor stage passes on only the unpredicted part. Then the input has to be rebuilt as `a_t = â_t(efference, proprioception) + e_t`: the forward model's prediction plus the exafferent residual. Three consequences follow. (i) A forward-model miscalibration becomes **integrator drift**. (ii) A sustained miscalibration, as in VR, is a sustained bias. (iii) The prediction: heading should drift, or follow the wrong gain, during the ~40–50 movements after a change in body dynamics. That is the window in which vestibular-nucleus neurons treat self-motion as passive. Untested. The fly compass is the cleanest machine template the wiki has ([[wiki/entities/fly-central-complex.md]]), and it was measured head-fixed in closed-loop VR, the setup this source flags as mismatched.
 
@@ -356,6 +425,7 @@ Macaques in darkness. 42 `VPL` neurons, chosen for responding to whole-body yaw 
 - **The motionless result is one preparation.** All 2014b data are head-fixed and body-restrained, from female rats and `AD` only, with manual rotation. The braking on-direction and off-direction groups are different cells, and "away" was tested only at 90° counter-clockwise. Other restraint methods change heading firing on their own (restraint confound above).
 - **The posterior-route data are one lab and one species.** `VPL`: 2 macaques, Cullen lab; the stage-by-stage selectivity ladder is assembled from the same lab's earlier papers; the cortical consequences rest on one study per area; no optic flow was tested; a squirrel-monkey study reports the opposite.
 - **The cerebellar transform is one recording site with no output measured.** Dugué et al. 2017 sampled <25% of lobules IX–X, recorded no output target, could separate complex spikes only in a few recordings, and could not analyse translation (too little in natural behaviour). The active/passive comparison is 17 units with mismatched kinematics, and the authors list the kinematic mismatch as an alternative explanation.
+- **The head-fixation result is one preprint.** Pak et al. 2026: arousal not excluded, the 550-ms lead rests on 25 selected transitions, the ring model's still-state switch is imposed by hand, and imposed rotation was not tested.
 - **Velocity storage evidence is one manipulation** (commissural section), reported second-hand in Shinder & Taube 2014 without the study named.
 
 ---
@@ -372,7 +442,7 @@ Macaques in darkness. 42 `VPL` neurons, chosen for responding to whole-body yaw 
 - **[[wiki/entities/hippocampal-diencephalic-cingulate-network.md]]** — the circuit this chain runs through, with its theta twin one nucleus over at every level (ventral tegmental nucleus of Gudden → medial mammillary → `AV`). The two merge in `AV`'s head-direction-by-theta cells (Jankowski et al. 2013).
 - **[[wiki/concepts/reference-frame-transformation.md]]** — the system's velocity input needs its own frame transform, head-referenced rotation to rotation about gravity, before `DTN`; the parameter (the gravity axis) is a low-passed sensor estimate, not an integrated variable, and the cerebellar population recorded doing it is a basis-function continuum rather than a gated bank (Dugué et al. 2017).
 - **[[wiki/concepts/hexadirectional-signal.md]]** — the human instrument is run supine and head-fixed in front of a monitor, the setup in which this system's vestibular, proprioceptive and efference inputs are all absent or mismatched.
-- **[[wiki/concepts/attractor-identification.md]]** — this system is that page's strongest scoreboard row, and 2014b qualifies its invariance criterion: with the velocity input removed in waking, the ring keeps its position but loses about half its contrast within ~4 s, so a zero-input persistence test has to report position and contrast separately.
+- **[[wiki/concepts/attractor-identification.md]]** — this system is that page's strongest scoreboard row, and two results qualify its invariance criterion: with the velocity input removed in waking, the ring keeps its position but loses about half its contrast within ~4 s (2014b), and under head fixation the ring and its pairwise structure fail at rest while single-cell tuning passes (Pak et al. 2026), so the test must report position and contrast separately and split epochs by locomotor state.
 - **[[wiki/concepts/representation-probing.md]]** — supplies an `L0-INSTR` case for that page: cerebellar firing that one global linear regression on rotation and tilt under-predicts is fully predicted by linear fits refitted per tilt bin, so a code linear within each context reads as weak or non-linear to a context-blind probe (Dugué et al. 2017).
 - **[[wiki/entities/entorhinal-cortex.md]]** — the indirect of the two routes by which heading reaches the store: the presubiculum terminates in medial-entorhinal layers I–III (and, from its deep layers, in all layers), so heading can arrive already bound to the grid layer instead of raw from the presubiculum's direct projection to every hippocampal field.
 - **[[wiki/entities/hippocampal-formation.md]]** — the hub that places this page's postsubicular stage inside the formation's subicular complex and lists heading as a variable generated below the store and delivered to it.
