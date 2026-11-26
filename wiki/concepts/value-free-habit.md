@@ -159,6 +159,78 @@ It also bears on limitation 1 below. One mechanism appears at two timescales: a 
 
 ---
 
+## Repetition apart from value, in human choice
+
+> Wagner, Wolf & Kiebel 2025, *Action repetition biases choice in context-dependent decision-making*, Communications Psychology 3:177 (doi 10.1038/s44271-025-00363-x) (`raw/wagner-2025-action-repetition-biases-choice-context-dependent-decision-making.md`). Nine new online datasets (n = 351, 349 analysed) and six reanalysed ones (Klein et al. 2017 ×2, Bavard et al. 2018 ×2, Bavard & Palminteri 2023 ×2; n = 350). Hierarchical Bayesian fits, compared by WAIC (Widely Applicable Information Criterion; lower is better). Not preregistered, no power analysis. Cites Miller et al. as a related model; no shared authors.
+
+**Paradigm.** In the learning phase (60–80 trials), options appear only inside fixed choice contexts: pairs or triples of abstract stimuli, with contexts interleaved. In the transfer phase (20–36 trials, after a 3-min break), options from different contexts are paired for the first time. The transfer biases are usually explained by value normalization: values are learned on a context-relative scale.
+
+**The model (REP).** Absolute-value Q-learning (ABS) plus this page's `H`, keyed by context:
+
+```
+REP(c,a) ← REP(c,a) + η_rep·([a = chosen] − REP(c,a))     chosen → 1; every unchosen option in c → 0
+P(a | c) ∝ exp(β·(Q(c,a) + REP(c,a)))                     one shared β; no arbiter; no weight on REP
+```
+
+The Q learning rate is either a hyperbolic decay per context, `η_t = 1/(1 + d·n_c)`, or separate chosen and unchosen rates. The main results hold under both. REP reads only the choice, so it needs no unchosen outcomes, whereas its rivals do under partial feedback.
+
+**The rivals.** The last column gives each model's transfer prediction for two options of equal expected value.
+
+| Model | Value update | Needs | Transfer prediction |
+|---|---|---|---|
+| ABS | `r − Q` | Chosen outcome | Indifference |
+| REL, relative value (Klein et al. 2017) | Learns `Q_diff = r₁ − r₂` per context; two-option contexts only | Both outcomes | The option from the higher-contrast context |
+| DIV, divisive normalization | `r/Σr_context − Q` | All outcomes in the context | Set by the context sums |
+| RANGE, range normalization (Bavard et al.) | `(r − min)/(max − min) − Q` | Context min and max | Indifference between the context-best options |
+| RANGEω (Bavard & Palminteri 2023) | RANGE raised to a power `ω` | Same | Same, skewed |
+| IER, intrinsically enhanced reward (Molinaro & Collins 2023) | `r` mixed by a weight with a binary "chose the best" signal | Counterfactual outcomes | The option with less counterfactual loss |
+| **REP** | ABS, plus context-keyed `H` | The choice only | **The option chosen more often in learning** |
+
+Under partial feedback the authors give DIV, REL, RANGE, RANGEω and IER a memory of each option's last seen outcome.
+
+**Results.** LC and HC are the low-contrast and high-contrast contexts; LG and HG are the low-gain and high-gain contexts.
+
+| Test | Result |
+|---|---|
+| Classic contrast effect (p1: LC A 0.7 / B 0.5; HC C 0.7 / D 0.2) | 73% choose `C_HC` on the first transfer trial (n = 94, `p` < .0001). Under partial feedback (p2): 63% (n = 49, `p` = .08) |
+| **p3: the LC context is shown 50 times and HC 30** | **The effect reverses**: 29% choose `C_HC` (`p` = .004). REL and IER predict `C_HC`; REP predicts `A_LC` |
+| p4: equal contrasts (0.2), different means (LG 0.6 / 0.4, HG 0.76 / 0.56) | With early counterfactual feedback on `C_HG` (p4.1), learning-phase choice frequency is equal and transfer is indifferent (50%). Without it (p4.2), `C_HG` is chosen more in learning and 83% choose it at transfer (`p` < .001). Mean-centering predicts indifference in both |
+| Gaussian rewards (g1, g2: LC 70 / 60 / 50, HC 70 / 40 / 10) | RANGE predicts indifference between the two 70s. 74–75% prefer `D_HC` (`p` < .001) |
+| Learning frequency against transfer preference, over all 15 datasets | Pairs with equal expected value: ρ = 0.62 [0.32, 0.82] (25 pairs). Pairs with equal *relative* value: ρ = 0.61 [0.25, 0.84] (18 pairs) |
+| Loss preference (Bavard et al. 2018) | Every loss, or smaller gain, that was preferred to a gain at transfer had been chosen more often in learning. r = 0.87 (40 pairs) |
+| Hierarchical logistic regression, random slopes | The frequency slope is positive in the pooled data: 3.88 (all pairs), 2.35 (equal absolute value), 1.98 (equal relative value). Every credible interval excludes 0. Two small subsets, one comparison each, have intervals that include 0 |
+| Post-task value ratings | For equal-value pairs, the difference in choice frequency predicts the difference in rated value: r = 0.43 (n = 196); equal relative value, r = 0.49 (n = 59). Model Q values at the end of learning do not differ within these pairs |
+| Spread of the ratings | Options chosen more often get narrower rating distributions: ρ = −0.56 (probabilistic tasks); −0.44 (Gaussian tasks, anecdotal) |
+| Model comparison | REP has the lowest WAIC in 12 of 15 datasets and is second in the other 3 (IER wins g1; REL wins p4.2). Its margin is largest in the four-context datasets, with 28 and 66 transfer comparisons (Bavard & Palminteri Exp. 3a: REP 27,030, RANGEω 28,245). Model recovery: REP is recovered in 100% of 20 replicates in each of 4 tasks; some other models are confused in some tasks |
+
+**What it adds to this page.**
+
+| This page's claim or limitation | Wagner et al. 2025 |
+|---|---|
+| `H` is value-free and adds to the drive | A quantitative fit of that form in humans: 701 participants, six value-only rivals. The update is `𝐚_t − H` with a one-hot target. **Unlike Miller et al., there is no arbiter**: `w` is fixed and the habit weight equals `β` |
+| All simulations are single-state | **A multi-state run.** `H` is keyed by context and read outside it: at transfer each option carries the strength it built in its own context into a pairing never seen before. So the store's read address is the **option**, not the (context, response) pair, at least when options are objects rather than movements |
+| `α_H` spans five orders of magnitude | One store, built over 30–50 choices per context and read after a 3-min break. Fitted `η_rep` values are in the supplement only |
+| "Value-free does not mean value-insensitive" | The converse also shows up: frequency leaks into **explicit value reports** while Q is held equal. Either the report reads `H` (or the drive `Q + H`), or choosing writes value (Brehm's post-decision preference change). The source does not separate the two |
+
+**Against `T405`.** It does not decide between A and B. REP is a model-free cache plus a perseveration kernel, which is also A's standard formalisation (Lau & Glimcher 2005; Daw et al. 2011; limitation 2 below). The rivals it beats are value *normalizations*, not a cache with a kernel. Reward is present throughout, and there is no devaluation or omission test. It does add one caveat on design (i):
+
+- **Constrained choices may not write the store.** In the Bavard & Palminteri 2023 data the best option is blocked on some trials, which constrains choice to the second-best option. REP's fit improves "substantially" when those trials do not update `REP`. The source gives no numbers and leaves it to future work. If only freely chosen actions write `H`, then under B design (i)'s elicited repetitions could leave no bias, and the design's criterion for A ("no context-specific bias appears") is confounded. Two results point the other way: Moustgaard & Hau's blocked forced trials did build a bias in rats, and Greenstreet et al.'s stimulation at choice time writes the TS store with no free choice.
+
+**Limitations.**
+
+| Limit | Consequence |
+|---|---|
+| Stationary tasks only; 2–3 options per context; fixed learning phase | Silent on volatility. The authors expect repetition to weaken there |
+| Frequency is manipulated apart from choice only in p3 (context count) and p4 (early counterfactual feedback) | The correlations mix frequency with whatever drove the choices. The regressions do not control for value distortions; the supplement adds model Q as a regressor |
+| Group-level correlations on 18–40 pairs | Few data points. The hierarchical regressions are partly pooled across tasks |
+| Model recovery is incomplete for some task–model pairs | The tasks were inherited, not designed for model separability |
+| Narrower ratings for more-chosen options | Under partial feedback (p2, g2), more choices also means more samples. The effect is reported under full feedback too |
+| REL wins p4.2 although REL predicts indifference there | With a decaying learning rate, REL fits unequal Q differences. So the WAIC winner is a model whose theoretical prediction the behaviour contradicts. A WAIC win does not identify the mechanism |
+
+**(brainstorm) For a builder, an evaluation confound.** Any agent with an action-frequency head added to its value logits will carry choice history into recombined option sets. A test of compositional transfer then reads out *how often each component was chosen in training*, not only its value or its structure. A recombination benchmark should match per-component choice frequency across training contexts, or report it, before a transfer preference is read as learned value. Wagner's p3 is the minimal control: change one context's count and nothing else.
+
+---
+
 ## Placement among the wiki's habit accounts
 
 | Account | What a habit is | Written by | Why it resists devaluation | Why it resists omission |
@@ -187,7 +259,7 @@ It also bears on limitation 1 below. One mechanism appears at two timescales: a 
 | **The VI/VR result comes from the arbiter, not from value-freedom** | `g` is low on interval schedules whatever the habit store holds. **(brainstorm)** A model-free cache under the same contingency arbiter should reproduce the schedule effect too. Untested |
 | "Lesions" are parameter reductions | `θ_g`, `w_g` or `θ_h`, `w_h` are turned down, not modules removed. A graded knob, and it is hand-picked per simulation |
 | Parameters hand-set, not fitted; animal data qualitative or unpublished | Figure agreement is shape-level. No likelihood comparison between accounts |
-| All simulations are single-state | The multi-state equations are written down but never run. How `H` generalises across states (e.g. action sequences, where the source suggests proprioceptive feedback from the last action becomes the next stimulus) is untested |
+| All simulations are single-state | The multi-state equations are written down but never run. How `H` generalises across states (e.g. action sequences, where the source suggests proprioceptive feedback from the last action becomes the next stimulus) is untested. Wagner et al. 2025 fit a context-keyed `H` in humans that options carry into new pairings (section above), with no arbiter |
 | Incentive salience is not addressed | The model has no cue-keyed gain, so it does not separate its account from the one `G121` raises |
 
 ---
@@ -195,7 +267,7 @@ It also bears on limitation 1 below. One mechanism appears at two timescales: a 
 ## Open problems
 
 - **Is perseveration the same thing as a habit?** The mechanism is shared, but the time constants are not (limitation 1). The discriminating experiment: does a dorsolateral-striatum lesion that abolishes overtraining habits also remove the per-trial `β_a` kernel?
-- **Repetition-only habit induction** (microstimulation, or instructed forced choice with outcomes equalised) is the direct test of the divorce. It also discriminates against incentive salience, which has no reason to grow from unrewarded repetition (`G121`, `T405`). The teaching signal to stimulate is now identified (TS dopamine, [[wiki/concepts/action-prediction-error.md]]), which makes the test cheaper: stimulate at choice time in a session with outcomes equalised, then test free choice. The reinforced forced T-maze (Moustgaard & Hau 2009) is the nearest behavioural run. It needs three repairs: no access to the blocked arm, more levels of `N`, and an omission test.
+- **Repetition-only habit induction** (microstimulation, or instructed forced choice with outcomes equalised) is the direct test of the divorce. It also discriminates against incentive salience, which has no reason to grow from unrewarded repetition (`G121`, `T405`). The teaching signal to stimulate is now identified (TS dopamine, [[wiki/concepts/action-prediction-error.md]]), which makes the test cheaper: stimulate at choice time in a session with outcomes equalised, then test free choice. The reinforced forced T-maze (Moustgaard & Hau 2009) is the nearest behavioural run. It needs three repairs: no access to the blocked arm, more levels of `N`, and an omission test. One more control follows from Wagner et al. 2025, whose fit improves when constrained choices do not write the store: run an imposed-repetition arm beside a freely-chosen one, so that "no bias" can be read as A rather than as "imposed actions do not write `H`".
 - **What sets `α_H`, and is it modulated by value?** The source allows value to scale habit *writing*. If it does, the empirical boundary between "value-free" and "value-cached" becomes a question of which term the modulation enters.
 - **The union claim is a prediction, not a result.** "No region has a model-free error without a model-based one" is a universal negative. It is also consistent with [[wiki/concepts/amortized-inference.md]]'s reading (Mishchanchuk et al. 2024) that the model-free update runs over a model-based state estimate.
 
@@ -210,4 +282,5 @@ It also bears on limitation 1 below. One mechanism appears at two timescales: a 
 - **[[wiki/concepts/reward-prediction-error.md]]** — the source's case against a purely model-free dopamine system (inferred values, counterfactual outcomes, sensory-preconditioning errors) is the same record that page uses against reading 1. Here it is used for a different conclusion: the habit system does not need dopamine's error at run time at all.
 - **[[wiki/concepts/computational-reuse.md]]** — the rival reading of the same devaluation data. There a habit is a value-cache entry not yet updated under a limited backup budget, and the cited record has humans updating more with more time, resources, incentive or rest. `H` reads only executed actions, so offline simulation cannot repair it. Rest-dependent repair is therefore a wedge for `T405` besides omission, though rest may also work through the goal-directed side.
 - **[[wiki/concepts/action-prediction-error.md]]** — the measured carrier of this page's update term. TS dopamine encodes `a − A(s)`, is unmodulated by outcome or predicted value, and causally biases state→action choice. In a dual-controller model it copies a reward-trained actor's choices into a store that takes over expert performance. It runs no omission or devaluation test, so it supports this page's update rule without deciding `T405`.
+- **[[wiki/concepts/contextual-inference.md]]** — supplies the indexing `H` needs once there is more than one state. Wagner et al. 2025's store is keyed by choice context and read outside it at transfer. The authors propose, without testing it, that transfer infers each option's latent learning context and retrieves that context's policy. `H(c,a)` would then be a per-context memory whose expression is gated by that page's posterior.
 - **[[wiki/concepts/abstraction-graph.md]]** — **(brainstorm)** the row that breaks a permanence ladder: a habit is cheap to read and stale, so that page holds access cost and precision as two attributes rather than one, and this page's execution-frequency update is the reward-free gate on the frequency side of its cache objective.

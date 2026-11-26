@@ -105,7 +105,7 @@ All weights are bounded positive. `W_actor` and `W_tail` start at 1, `W_critic` 
 | No devaluation and no omission test | The TS store is not shown to be a habit by the standard assay, and not shown *not* to be one. It is called habit-like on the grounds of stability and late takeover only (`G121`) |
 | The signal is movement-locked | "Prediction" rests on decline, trial history and the novel-cue effect, each regressed against 2D head speed and turn angle only (DeepLabCut, 30 Hz). Turn angle itself correlates with TS dopamine |
 | Bulk photometry | A population average. Whether single neurons carry APE, or a movement signal plus a separate threat signal, is not resolved here |
-| Rectification is assumed | Negative APEs are never seen, so the store's unlearning route is unspecified |
+| Rectification is assumed | Negative APEs are never seen, so the store's unlearning route is unspecified. Human choice fits in which unchosen options decay toward 0 (Wagner et al. 2025, [[wiki/concepts/value-free-habit.md]]) beat value-only rivals, but are not ablated against a chosen-only update |
 | Two different APE formulations | `a − A(s)` in the photometry model, `a − p_a` (low-pass of the store's own argmax) in the network. Parameters are hand-set and not fitted to learning speed |
 | One region | APE broadcast to the rest of dorsal striatum is drawn as "proposed, as yet unverified" (Ext. Data Fig. 11c) |
 | Primate homology is by reinterpretation | Caudate-tail dopamine fires before contralateral saccades (Kim et al. 2015, cited). Those authors read it as a visual response; this source reads it as APE |
