@@ -152,6 +152,7 @@ Stated limits on the mapping: the hippocampus may do more than causal inference,
 - **[[wiki/concepts/storage-retrieval-strength.md]]** — the temporal half this model lacks: Estes's drifting context sample explains spontaneous recovery by elapsed time, which an exchangeable latent-cause model cannot represent.
 - **[[wiki/concepts/event-segmentation.md]]** — a node-creation criterion with no error term, set against a rival whose threshold is lowered by signed negative prediction error and which fails on latent inhibition (`T23`).
 - **[[wiki/entities/structural-form-discovery.md]]** — cited by the authors for why a structure prior is needed; the CRP is that model's partition form taken as fixed, with the number of clusters inferred and the form not.
+- **[[wiki/entities/contextual-dentate-bias-model.md]]** — the rival account of context-dependent interference: here context is an observed feature and allocation is a cause assignment, there context is a controller's mask on dentate pools and allocation is which pool is free (`T419`), and removing that mask produces cross-context intrusion rather than phase merging.
 
 ---
 
