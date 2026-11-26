@@ -5,6 +5,8 @@
 > **Provenance.** Aggleton & Brown 1999, *Episodic memory, amnesia, and the hippocampal–anterior thalamic axis*, Behav. Brain Sci. 22(3):425–489 (`raw/aggleton-1999-episodic-memory-amnesia-hippocampal-anterior-thalamic-axis.md`). Target article, 27 open peer commentaries and the authors' response. Converted from PDF (`LOSSY`). Table 1 (the rat lesion matrix) lost its tick/cross symbols, so the double-dissociation rows below come from the prose. Figures are captions only. Commentary claims are attributed to the commentator by name. The thalamic half of the model is on [[wiki/entities/anterior-thalamic-nuclei.md]] and [[wiki/entities/mediodorsal-thalamus.md]].
 >
 > **Second source.** Fortin, Wright & Eichenbaum 2004, *Recollection-like memory retrieval in rats is dependent on the hippocampus*, Nature 431:188–191 (`raw/fortin-2004-recollection-like-memory-retrieval-rats-hippocampus.md`). Author manuscript from PubMed Central. The Supplementary Information (fit procedure, raw hit and false-alarm tables) is not in the clip. Eichenbaum lab, which belongs to the dual-process camp. See the rat ROC section below.
+>
+> **Third source.** Sauvage, Fortin, Owens, Yonelinas & Eichenbaum 2008, *Recognition memory: opposite effects of hippocampal damage on recollection and familiarity*, Nat. Neurosci. 11(1):16–18 (`raw/sauvage-2008-recognition-memory-opposite-effects-hippocampal-damage-recollection-familiarity.md`). Author manuscript from PubMed Central, brief communication. Supplementary Methods and Supplementary Fig. 1 (the regressions) are links only. Same lab and lesion method as Fortin et al. 2004, with Yonelinas. See the associative-recognition section below.
 
 Why this earns a page. The wiki uses the recollection/familiarity split in at least six places and never states it. [[wiki/entities/esbn.md]] gets it from ablating one scalar. [[wiki/entities/bb-model.md]] gets it from a Papez lesion. [[wiki/concepts/key-value-memory.md]] reads familiarity as a key match. [[wiki/entities/posterior-cingulate-cortex.md]] assigns it to a subregion, and [[wiki/entities/hippocampal-prefrontal-channel.md]] says prefrontal damage spares it. This is the source that put the split on anatomy, and the debate that followed shows which parts are measured.
 
@@ -156,6 +158,73 @@ Neither of the wiki's machine dissociations has this control:
 
 ---
 
+## The hippocampal half on associative recognition (Sauvage et al. 2008)
+
+Fortin et al. 2004 tested single items. Sauvage et al. test pairs, in a design where the two processes **compete**: a lesion can then push them in opposite directions instead of both down.
+
+**Design.**
+
+| Element | Value |
+|---|---|
+| Stimulus | A household odour (lemon, thyme, cumin) mixed into a digging medium (wood chips, beads, sand) in a cup |
+| Session | 10 odour–medium pairs sampled. After a 30-min delay, 20 test pairs one at a time: 10 old and 10 **rearranged** (same odours and media, new pairings). Non-match rule: old → refrain and collect the reward at an alternate cup (hit); new → dig in the target cup |
+| Why element familiarity is useless | Every odour and medium at test was sampled, so only the pairing separates old from new. The exception: if the rat **unitizes** a pair into one configuration ("lemon-scented wood chips"), familiarity can judge the pair as a single item |
+| Bias manipulation | 5 levels, one per session, from target-cup size × reward ratio, 5 repetitions per level. Same family as Fortin et al. 2004: criterion shifts across sessions, not confidence ratings |
+| Subjects | 7 sham, 8 hippocampal |
+| Lesion | Radiofrequency, 12 bilateral sites, 38 ± 5% of hippocampus lost. Slight medial geniculate damage in 2 rats. Subiculum and rhinal cortex status not given in the clip |
+| Analysis | Dual-process fit (`Ro`, `d′`), unequal-variance fit, and model-free linear vs quadratic regression on the ROC |
+
+**Results.**
+
+| | Sham | Hippocampal | Test |
+|---|---|---|---|
+| `Ro` (intercept) | 0.49 | 0.17 | `t₁₃` = 4.47, P = 0.003 |
+| `d′` (familiarity) | **0.0** | **0.55** | post hoc P = 0.027 |
+| Group × index interaction | — | — | `F₁,₂₆` = 25.92, P = 0.001 |
+| ROC, probability space | Linear (quadratic term adds nothing: `t₆` = 1.36, P = 0.225) | Curvilinear (`t₇` = 3.05, P = 0.019) | Intercept lower in lesion group under linear and quadratic fits (all P < 0.040) |
+| z-ROC | Curved (quadratic `t₆` = 3.79, P = 0.009) | Linear (`t₇` = 1.39, P = 0.209) | — |
+| Correct, all bias levels | 68 ± 2% | 62 ± 1% | `t₁₃` = 1.14, P = 0.28 (as reported) |
+| Fit, χ²[4] (P < 0.05 needs ≥ 9.49) | Dual-process 0.19, unequal-variance 0.29 | Dual-process 0.34, unequal-variance 0.44 | — |
+
+- **Opposite directions.** The lesion lowers recollection and raises familiarity.
+- **The rival model is not rejected on fit.** Unequal variance fits both groups acceptably and also detects a lesion deficit (`t₁₃` = 3.01, P = 0.010); dual-process is only "slightly better". The authors' case against it rests on shape: a linear probability-space ROC, and curvature and intercept moving in opposite directions, which a single strength variable cannot produce.
+- **Authors' reading: compensatory unitization.** With the hippocampus damaged and perirhinal cortex intact, rats fuse the elements of each pair and judge the fused pair by familiarity. **Not shown in this experiment** (conceded). Second-hand support from the source: hippocampal damage makes rats unitize juxtaposed odour pairs, after which they fail to identify single odours drawn from different pairs (Eichenbaum 1994). In monkeys, hippocampus-limited damage *facilitates* explicit configural learning and perirhinal damage severely impairs it (Saksida et al. 2007).
+
+**Checks on the reading.**
+
+| Issue | Status |
+|---|---|
+| Accuracy test vs the reported means | 68 ± 2% vs 62 ± 1% (s.e.m., n = 7 and 8) gives `t` ≈ 6 / √(2² + 1²) ≈ 2.7 (P ≈ 0.02), not the reported `t₁₃` = 1.14. Either the error terms are not s.e.m. or the test is misreported. The "same accuracy, different strategy" claim rests on this number |
+| Linearity of the control ROC | A null quadratic term at n = 7 (P = 0.225), backed by a significant z-ROC curvature (P = 0.009) |
+| Bias correction | Same criterion-shift ROC as Fortin et al. 2004. Pending Wixted & Squire 2008 / Eichenbaum 2008 |
+| Unitization | Inferred from the shape, not measured. No test of single-element memory after the lesion |
+
+**Against `T407`'s `Closes when`.**
+
+| Requirement | Sauvage et al. 2008 |
+|---|---|
+| Lesion confined to the hippocampal formation, subiculum included | Partial (38%). Subiculum not reported in the clip. Medial geniculate nicked in 2 rats |
+| Histologically verified, no ischaemia | Met (radiofrequency, reconstructed extent) |
+| Item **and** associative recognition in the same subjects | Associative only. Fortin et al. 2004 supply item recognition with the same lab and lesion method, but in **different rats** |
+| Bias-corrected estimates | Pending, as for Fortin et al. 2004 |
+| Outcome shape | Neither position as the row states them. A predicts familiarity falls with recollection; it **rises**. B predicts familiarity at control level; it rises from zero. A rise needs a familiarity source outside the hippocampus, so the result is against A and consistent with B plus a strategy shift |
+
+**What this changes on this page.**
+
+- **Mumby's objection is now measured** (Open problems): rats solve the task with whichever process the lesion leaves. Here the task, delay and stimuli are the same, accuracy is reported as the same, and the process differs. An accuracy score cannot see the switch.
+- **The high-reuse brainstorm gets a rat measurement** (How it maps): when every element is familiar, intact rats draw nothing from familiarity (`d′` = 0).
+
+**(brainstorm) Unitization turns an edge problem into a node problem.** In [[wiki/concepts/latent-graph-discovery.md]] terms, a rearranged pair is an unseen edge between seen nodes, and the item gate is blind to it (`T407`, Where it bites). Unitizing allocates a conjunctive node for the pair, and the item gate can then judge the pair as a seen or unseen node. So the gate's blindness to arrangements is a property of the encoder's chunking, not of the gate, and slow conjunctive learning can buy it back (cortex learns conjunctions when task contingencies force them, [[wiki/concepts/complementary-learning-systems.md]] §2). Two costs:
+
+1. One node per pair, so the code grows with pairs, not elements.
+2. A unitized pair stops being decomposable. Eichenbaum 1994's lesioned rats could not pick single odours out of their pairs.
+
+Machine reading: a model whose relational store is ablated may keep its accuracy by chunking arrangements into item codes, and the failure then shows only on recombination transfer.
+
+**(brainstorm) Opposite-direction moves are a stronger ablation signature than a strength-matched control.** Fortin's control needs a second, weakened model. Sauvage's design needs none. Make the two components compete (rearranged pairs make element-level match worthless unless pairs are chunked). A component-specific ablation then shows one curve parameter falling and the other rising at similar accuracy, which no single strength variable can do. Machine version: ablate the relational store, test on a recombination task where item-level match carries no information, sweep the threshold, and fit intercept and curvature. A rise in curvature flags a switch to a chunked item code. This only works if accuracy really is matched (checks above).
+
+---
+
 ## Clinical anchors
 
 | Case or group | Pattern |
@@ -198,7 +267,7 @@ Neither of the wiki's machine dissociations has this control:
 
 **(brainstorm) Node novelty and edge novelty are two different update triggers, and every machine novelty signal merges them.** In [[wiki/concepts/latent-graph-discovery.md]] terms, perirhinal cortex reports an **unseen node** and the hippocampus reports an **unseen arrangement of seen nodes**. Each calls for a different write: allocate a node, or revise an edge. A system with one novelty signal (prediction error, count-based curiosity, a reconstruction loss) cannot tell "a new thing" from "familiar things in a new configuration". The c-*fos*, Honey and Cassaday results say the brain keeps the two on separate populations and lesions them separately. The buildable version is two detectors: a per-item habituation trace on the encoder's output, and a mismatch on the store's predicted bindings. Their disagreement then chooses the write. Nothing in the wiki builds either one as a routing signal.
 
-**(brainstorm) Familiarity fails in high-reuse regimes, which is where reasoning tasks live.** The fornix group's deficit grew when the Recognition Memory Test was repeated and every stimulus became familiar. Owen & Butler's fornix-lesioned monkeys were likewise worse with repeated stimuli. Once all candidates are familiar, familiarity carries no information, and only recollection (which context this item was in) can discriminate. Abstract-reasoning benchmarks draw on small, heavily reused vocabularies (the same colours, shapes and tokens in every problem). A model that answers "did this occur?" by a match score will therefore saturate exactly there. Its retrieval needs a context-bound read, not a stronger match.
+**(brainstorm) Familiarity fails in high-reuse regimes, which is where reasoning tasks live.** The fornix group's deficit grew when the Recognition Memory Test was repeated and every stimulus became familiar. Owen & Butler's fornix-lesioned monkeys were likewise worse with repeated stimuli. Once all candidates are familiar, familiarity carries no information, and only recollection (which context this item was in) can discriminate. Abstract-reasoning benchmarks draw on small, heavily reused vocabularies (the same colours, shapes and tokens in every problem). A model that answers "did this occur?" by a match score will therefore saturate exactly there. Its retrieval needs a context-bound read, not a stronger match. Rat measurement (Sauvage et al. 2008, above): on rearranged pairs of familiar elements, intact rats' familiarity estimate is `d′` = 0. The one escape is unitizing each arrangement into a new item, which hippocampal-lesioned rats appear to take.
 
 **(brainstorm) The two signals arrive in the order a controller needs them.** Familiarity becomes available ~100 ms before contextual detail. That is the timing for a "should I retrieve?" gate ahead of an expensive retrieval. Under Position B of `T407`, the gate is computed by a module *outside* the store, so it survives the store's failure and could supervise it. Under Position A, it is the store's own key match and fails with it.
 
@@ -207,7 +276,8 @@ Neither of the wiki's machine dissociations has this control:
 ## Open problems
 
 - **No recording separates the two streams' cargo.** The decomposition rests on lesion double dissociations and on c-*fos*, a coarse activity marker. Bures & Fenton argue the c-*fos* decrement could be habituation, not recognition.
-- **Recognition in animals cannot be assigned to a process.** Mumby: rats may solve delayed non-match to sample by whichever strategy their lesion leaves. A&B concede that no independent test shows when an animal is using recollection. Fortin et al. 2004 (section above) are a first attempt: an ROC with an intercept in rats, which a hippocampal lesion removes. Whether criterion shifts induced by payoff license the process reading is pending the Wixted & Squire 2008 / Eichenbaum 2008 ingests.
+- **Recognition in animals cannot be assigned to a process.** Mumby: rats may solve delayed non-match to sample by whichever strategy their lesion leaves. A&B concede that no independent test shows when an animal is using recollection. Fortin et al. 2004 (section above) are a first attempt: an ROC with an intercept in rats, which a hippocampal lesion removes. Whether criterion shifts induced by payoff license the process reading is pending the Wixted & Squire 2008 / Eichenbaum 2008 ingests. Sauvage et al. 2008 turn Mumby's objection into a result: on associative recognition, lesioned rats reach similar reported accuracy by familiarity where controls use recollection. The accuracy test does not reproduce from the reported means (section above).
+- **Unitization is inferred, never measured.** The compensatory-chunking reading of Sauvage et al. 2008 needs a test of single-element memory in the same lesioned rats. A unitized code predicts that it fails.
 - **Episodic memory has no rat assay.** Clayton & Dickinson 1998's what–where–when test exists for scrub jays only. Rat "recollection" results are spatial or scene results, and Burwell & Eichenbaum, Bures & Fenton, and Whishaw all object to treating space as a proxy for episodes.
 - **The human perirhinal boundary is uncertain** (Graham & Hodges), so human perirhinal cases cannot yet test the familiarity half. Bowles et al. 2007 use a volumetric protocol and find one case. The resection is partial and unilateral and also takes amygdala, temporal pole and entorhinal cortex, so it cannot say which of perirhinal or entorhinal cortex carries the signal.
 - **The thalamic leg of familiarity is unassigned**: mediodorsal, midline/intralaminar, or mediodorsal acting through prefrontal cortex.
@@ -222,13 +292,13 @@ Neither of the wiki's machine dissociations has this control:
 - **[[wiki/concepts/key-value-memory.md]]** — the computational reading of familiarity as a key match that completes before any value is read. Hintzman's ~100 ms earlier recognition intercept is the timing evidence for it. `T407` asks whether that key belongs to the store or to a separate cortical module.
 - **[[wiki/entities/esbn.md]]** — the same split produced by ablating one scalar: without the per-row confidence, tasks that need *how well* a memory matched fail and tasks that need *which* row matched survive. That is the familiarity/recollection pattern inside one store, which is Position A's shape.
 - **[[wiki/entities/bb-model.md]]** — the recollection half run as a model: removing the head-direction input to its frame-conversion bank abolishes recollection and leaves perirhinal recognition intact, which is the 1999 prediction for a Papez-circuit lesion.
-- **[[wiki/concepts/complementary-learning-systems.md]]** — the two-store account this page splits further. CLS's fast store does recollection, but A&B put familiarity in a third place: neither the fast store nor the slow neocortical learner, but a perirhinal item code learned in one trial.
+- **[[wiki/concepts/complementary-learning-systems.md]]** — the two-store account this page splits further. CLS's fast store does recollection, but A&B put familiarity in a third place: neither the fast store nor the slow neocortical learner, but a perirhinal item code learned in one trial. Sauvage et al. 2008 add a route between them: without the hippocampus, cortex appears to unitize element pairs so that the item code can judge arrangements, which is CLS's slow conjunctive learning used as a fallback.
 - **[[wiki/concepts/hippocampal-indexing-theory.md]]** — its behavioural ledger has the same dissociation in rat form: hippocampal damage leaves novelty preference intact and removes object–context and object–location binding. An index that holds no content matches recollection's job and leaves familiarity to cortex.
 - **[[wiki/entities/nucleus-reuniens.md]]** — a candidate thalamic node for familiarity. Witter & Van der Werf report that perirhinal cortex projects massively to reuniens and the central medial nucleus and only sparsely to mediodorsal, and they report a familiarity deficit from a midline/intralaminar infarct.
 - **[[wiki/entities/posterior-cingulate-cortex.md]]** — places the split on cortex: the dorsal subregion supports item recognition and familiarity, the ventral one autobiographical recall and recollection, so the two signals stay separate past the thalamus.
 - **[[wiki/entities/hippocampal-prefrontal-channel.md]]** — the prefrontal side of the split: prefrontal damage spares familiarity-based recognition and impairs recollection-based retrieval. A&B add that prefrontal cortex receives both signals and that its role in recognition is likely underestimated.
 - **[[wiki/entities/mammillary-bodies.md]]** — the recollection route's one-way stage. The human cases with damage centred there (B.J., N.A., tumours) lose delayed recall and source/context judgements and keep recognition and pre-injury memory: the dual-process prediction for this route. They cannot say which of the two mammillary systems carries the recall deficit.
 - **[[wiki/concepts/latent-graph-discovery.md]]** — the node/edge reading: perirhinal cortex flags unseen items (nodes), and the hippocampus flags familiar items in an unseen arrangement (edges). These are two different triggers for revising a discovered graph, and machine novelty signals do not separate them.
-- **[[wiki/entities/perirhinal-cortex.md]]** — the familiarity module specified on its own: one-trial, >24 h, ~75 ms decrement in ~25% of anterior inferior temporal neurons and <~1% of hippocampal ones, plus the 2001 additions this page lacks — the c-*fos* single-item vs arrangement double dissociation and Eldridge et al.'s fMRI result that a "know" response is not a weaker hippocampal "remember" (Brown & Aggleton 2001).
+- **[[wiki/entities/perirhinal-cortex.md]]** — the familiarity module specified on its own: one-trial, >24 h, ~75 ms decrement in ~25% of anterior inferior temporal neurons and <~1% of hippocampal ones, plus the 2001 additions this page lacks — the c-*fos* single-item vs arrangement double dissociation and Eldridge et al.'s fMRI result that a "know" response is not a weaker hippocampal "remember" (Brown & Aggleton 2001). It is also the candidate unitizer behind Sauvage et al. 2008's familiarity rise after hippocampal damage.
 - **[[wiki/entities/hippocampal-formation.md]]** — the hub that assigns this page's recollection route to the formation's diencephalic exit and its familiarity route to outside the structure (`T407`), in one table of operations per stage.
 - **[[wiki/concepts/source-monitoring.md]]** — the elaboration this page's dual-process form needs according to Johnson et al. 1993: recollection is graded, not the threshold `R` of the formalism table, and it includes interpreting what is retrieved. Source judgements need more differentiated information than old/new and arrive later in a response-signal design, consistent with familiarity's earlier onset here, and recognition can be near perfect with source at chance.
