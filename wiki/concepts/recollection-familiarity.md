@@ -3,6 +3,8 @@
 **A recognition judgement ("have I seen this before?") can rest on two signals. *Familiarity* is a fast scalar computed from the item alone. *Recollection* is a slower retrieval of the item's context: where, when, and with what. Aggleton & Brown 1999 assign the two signals to two parallel temporal–thalamic systems: perirhinal cortex → mediodorsal thalamus for familiarity, and hippocampus → fornix → mammillary bodies → anterior thalamic nuclei for recollection. On this account, damage to the episodic store costs recollection and spares familiarity. Whether the two signals come from two modules or from one store read two ways is contested (`T407`).**
 
 > **Provenance.** Aggleton & Brown 1999, *Episodic memory, amnesia, and the hippocampal–anterior thalamic axis*, Behav. Brain Sci. 22(3):425–489 (`raw/aggleton-1999-episodic-memory-amnesia-hippocampal-anterior-thalamic-axis.md`). Target article, 27 open peer commentaries and the authors' response. Converted from PDF (`LOSSY`). Table 1 (the rat lesion matrix) lost its tick/cross symbols, so the double-dissociation rows below come from the prose. Figures are captions only. Commentary claims are attributed to the commentator by name. The thalamic half of the model is on [[wiki/entities/anterior-thalamic-nuclei.md]] and [[wiki/entities/mediodorsal-thalamus.md]].
+>
+> **Second source.** Fortin, Wright & Eichenbaum 2004, *Recollection-like memory retrieval in rats is dependent on the hippocampus*, Nature 431:188–191 (`raw/fortin-2004-recollection-like-memory-retrieval-rats-hippocampus.md`). Author manuscript from PubMed Central. The Supplementary Information (fit procedure, raw hit and false-alarm tables) is not in the clip. Eichenbaum lab, which belongs to the dual-process camp. See the rat ROC section below.
 
 Why this earns a page. The wiki uses the recollection/familiarity split in at least six places and never states it. [[wiki/entities/esbn.md]] gets it from ablating one scalar. [[wiki/entities/bb-model.md]] gets it from a Papez lesion. [[wiki/concepts/key-value-memory.md]] reads familiarity as a key match. [[wiki/entities/posterior-cingulate-cortex.md]] assigns it to a subregion, and [[wiki/entities/hippocampal-prefrontal-channel.md]] says prefrontal damage spares it. This is the source that put the split on anatomy, and the debate that followed shows which parts are measured.
 
@@ -13,6 +15,7 @@ Why this earns a page. The wiki uses the recollection/familiarity split in at le
 | Object | Statement | Source of the form |
 |---|---|---|
 | Dual-process signal detection | `P("old" \| studied) = R + (1 − R)·P(f > c)`, `P("old" \| new) = P(f₀ > c)`; `R` is a threshold recollection probability, and `f`, `f₀` are equal-variance Gaussian familiarity values separated by `d′`. On the receiver-operating-characteristic (ROC) curve, `R` sets the y-intercept and `d′` sets the curvature | Yonelinas 1994; used in the Yonelinas et al. commentary. The equation is the standard form and is **not printed in the source** |
+| Unequal-variance signal detection (the single-process rival) | `f₀ ~ N(0, 1)` for new items, `f ~ N(d′, V_old)` for old items, with `V_old > 1`. The z-transformed ROC is a line with slope `1/√V_old < 1`. Asymmetry then comes from the extra variance of old items, with no threshold term | Macmillan & Creelman 1991, as used by Fortin et al. 2004. Only `V_old > V_new = 1` is printed in the source. The slope relation is standard |
 | Remember/know correction | "Know" responses are only possible when recollection fails, so `F = P(K) / (1 − P(R))`. Raw know rates underestimate familiarity | The constraint is stated in the source (Yonelinas et al.; authors' response). The correction formula is standard |
 | Cue direction | Recall = retrieve an item from a context cue. Recognition = retrieve the context from an item cue | Hasselmo & Wyble 1997 model, cited by Mayes et al. A "biochemical lesion" in that model disrupts recall and spares recognition, with no familiarity term at all |
 
@@ -87,6 +90,72 @@ Mumby's commentary adds a **within-subject** version (Glenn & Mumby 1996). The s
 
 ---
 
+## The hippocampal half in rats, measured with an ROC (Fortin, Wright & Eichenbaum 2004)
+
+The matrix above scores each task as pass or fail. Fortin et al. instead estimate recollection and familiarity separately, in rats, before and after a hippocampal lesion, using the shape of the ROC.
+
+**Design.**
+
+| Element | Value |
+|---|---|
+| Task | Odour-list recognition. Rats sample 10 household scents in sand-filled cups. After a 30-min delay they get 20 test odours (10 old, 10 new) in random order. Non-match rule: dig for cereal if the odour is new; if it is old, refrain and go to an empty cup at the back of the cage |
+| Bias manipulation | 5 criterion levels, one per session, set by test-cup height (4 / 6.5 / 8.5 cm, the effort cost of a "new" response) and by the payoff for each correct answer (¼ to 3 cereal pieces, "new" vs "old"). The first 4 test odours of a session let the rat settle its criterion; the other 16 are scored |
+| ROC | One point per bias level. These are **criterion shifts across sessions, not confidence ratings**. Least-squares dual-process fit (Yonelinas's algorithm). `R` is the y-intercept. Familiarity is `d′` converted to a probability |
+| Subjects | 12 rats, split into two groups matched on preoperative `R` and familiarity: 6 hippocampal, 6 sham |
+| Lesion | Radiofrequency, 12 bilateral sites. Loss of 32–61% of hippocampal volume (mean 42%). **Subiculum**, perirhinal, postrhinal and entorhinal cortex spared. Slight damage to overlying cortex in some rats, to the optic tract in 2 and to the medial geniculate in 1 |
+| Sessions | 20 before surgery and 20 after (4 per bias level), then 20 more for the controls at a 75-min delay |
+
+**Results.**
+
+| Group | Correct | `R` (intercept) | z-ROC slope | Curvilinear | Unequal-variance fit |
+|---|---|---|---|---|---|
+| Intact, before surgery (n = 12) | — | 0.40 | < 1 (`t₁₁` = −3.17) | Yes (`F` = 30.6) | `V_old` = 1.27, `d′` = 1.76 |
+| Sham, 30 min | 73% | > 0 (`t₅` = 3.37) | < 1 | Yes | `V_old` = 1.33, `d′` = 1.63 |
+| Hippocampal, 30 min | 66% (`t₁₀` = −2.39) | **0**: not different from 0 (`t₅` = 1.70), lower than sham (`t₁₀` = 2.13) | **= 1** (`t₅` = 0.10) | Yes (`F` = 155.5) | `V_old` = 0.97 (= `V_new`), `d′` = 1.01 |
+| Sham, 75 min | 64% | > 0 (`t₅` = 2.13) | < 1 (`t₅` = −4.49) | **Less**: linear R² rises from 0.86 to 0.99 | — |
+
+- **Familiarity unchanged by the lesion.** Estimates do not differ between groups (`t₁₀` = 0.65) and stay above 0 in both.
+- **Hits fall and false alarms do not** (false alarms `F₁,₁₀` = 0.13). Take the sham ROC and remove its recollection term algebraically ("con F"). The lesioned rats' hits match that curve at every bias level.
+- **No criterion shift.** Rats responded to the test cup on 46% of trials (sham) and 50% (lesion).
+
+**What each control rules out.**
+
+| Alternative reading | Control | Outcome |
+|---|---|---|
+| The lesion only weakens memory, and any weaker ROC moves toward the diagonal | Controls at a 75-min delay, with accuracy pushed **below** the lesioned group (64% vs 66%) | Weakened controls lose **curvature**, so familiarity drops, and keep the **intercept**, so recollection stays. That is the opposite of the lesion pattern. Curvature is higher in the lesioned group at 30 min than in controls at 75 min (`t₁₀` = 2.71) |
+| The lesion shifts the criterion | Overall response rate | Unchanged |
+| The result is an artefact of the dual-process model | Unequal-variance fit (Formalisms) | The lesion removes the extra variance of old items and leaves a one-parameter equal-variance detector. The conclusion is the same in the rival model's terms |
+
+Two further readings in the source:
+
+- **Familiarity forgets faster than recollection.** The ROC straightens between 30 and 75 min, matching human short-interval forgetting (Hockley 1992; Yonelinas & Levy 2002, cited).
+- **Why hippocampal recognition deficits look "modest and variable".** These are the monkey and rat delayed non-match results that Position A relies on (`T407`). A severe, selective loss of recollection added to intact familiarity gives a small overall deficit. Different tasks lean on the two processes to different degrees.
+
+**Against `T407`'s `Closes when`.**
+
+| Requirement | Fortin et al. 2004 |
+|---|---|
+| Lesion confined to the hippocampal formation, subiculum included | Hippocampus only. Subiculum spared. Partial (mean 42%) |
+| Histologically verified, no ischaemia | Met (radiofrequency, reconstructed sections) |
+| Item **and** associative recognition in the same subjects | Item recognition only |
+| Bias-corrected estimates | The ROC comes from criterion shifts induced by payoff and effort across sessions. Whether that counts as bias-corrected is the Wixted & Squire 2008 / Eichenbaum 2008 exchange, queued in wave 35. Verdict pending those ingests |
+| Outcome shape | Position B's: familiarity at control level, recollection to zero |
+
+**(brainstorm) The strength-matched control is the instrument machine ablations lack.** An ablation that lowers accuracy and changes the shape of a hit/false-alarm curve may only be weakening the model generically. Fortin's fix carries over directly:
+
+1. Weaken the intact model by another route (retrieval noise, added load, a longer interference interval) until its accuracy is at or below the ablated model's.
+2. Sweep the decision threshold for both models and compare curve shapes.
+3. Credit the ablation with removing a specific component only if the shapes differ.
+
+Neither of the wiki's machine dissociations has this control:
+
+- [[wiki/entities/esbn.md]]'s confidence-scalar ablation splits tasks into ones it breaks and ones it leaves untouched. Nobody has checked whether a weakening matched for accuracy would break the same tasks.
+- The two-budget protocol on [[wiki/entities/perirhinal-cortex.md]] compares an ablated model only against an intact one.
+
+**(brainstorm) A payoff-swept ROC needs no confidence output.** An agent with no confidence report can still yield an ROC. Vary the reward ratio and action cost across episodes and read off one hit/false-alarm pair per level. This is the same machinery as the bias levels here, so it inherits the same open question about whether it is bias-corrected (above).
+
+---
+
 ## Clinical anchors
 
 | Case or group | Pattern |
@@ -138,7 +207,7 @@ Mumby's commentary adds a **within-subject** version (Glenn & Mumby 1996). The s
 ## Open problems
 
 - **No recording separates the two streams' cargo.** The decomposition rests on lesion double dissociations and on c-*fos*, a coarse activity marker. Bures & Fenton argue the c-*fos* decrement could be habituation, not recognition.
-- **Recognition in animals cannot be assigned to a process.** Mumby: rats may solve delayed non-match to sample by whichever strategy their lesion leaves. A&B concede that no independent test shows when an animal is using recollection.
+- **Recognition in animals cannot be assigned to a process.** Mumby: rats may solve delayed non-match to sample by whichever strategy their lesion leaves. A&B concede that no independent test shows when an animal is using recollection. Fortin et al. 2004 (section above) are a first attempt: an ROC with an intercept in rats, which a hippocampal lesion removes. Whether criterion shifts induced by payoff license the process reading is pending the Wixted & Squire 2008 / Eichenbaum 2008 ingests.
 - **Episodic memory has no rat assay.** Clayton & Dickinson 1998's what–where–when test exists for scrub jays only. Rat "recollection" results are spatial or scene results, and Burwell & Eichenbaum, Bures & Fenton, and Whishaw all object to treating space as a proxy for episodes.
 - **The human perirhinal boundary is uncertain** (Graham & Hodges), so human perirhinal cases cannot yet test the familiarity half. Bowles et al. 2007 use a volumetric protocol and find one case. The resection is partial and unilateral and also takes amygdala, temporal pole and entorhinal cortex, so it cannot say which of perirhinal or entorhinal cortex carries the signal.
 - **The thalamic leg of familiarity is unassigned**: mediodorsal, midline/intralaminar, or mediodorsal acting through prefrontal cortex.
