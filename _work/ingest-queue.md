@@ -865,6 +865,6 @@ One INGEST each:
 - [x] `pak-2026-active-locomotion-rescues-head-direction-attractor-dynamics-head-fixed-mice.md` — attractor-dynamics · R · 2026
 - [x] `hijazi-2026-diversity-sensorimotor-specialization-head-direction-cells-mouse-thalamus.md` — thalamocortical · R · 2026
 - [x] `wixted-2008-constructing-rocs-experimental-animals-cautionary-notes.md` — hippocampal-entorhinal · X · 2008
-- [ ] `eichenbaum-2008-rocs-in-rats-response-wixted-squire.md` — hippocampal-entorhinal · X · 2008
+- [x] `eichenbaum-2008-rocs-in-rats-response-wixted-squire.md` — hippocampal-entorhinal · X · 2008
 
 Not acquired: Waltz et al. 1999, *A system for relational reasoning in human prefrontal cortex* (`T336`, `G104`, `T293`), retired by the user on 2026-11-26 after a third search found no open copy. `T336` and `G104` go on citing it second-hand.
