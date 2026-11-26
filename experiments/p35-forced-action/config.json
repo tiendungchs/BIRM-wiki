@@ -1,0 +1,18 @@
+{
+  "n_actions": 2,
+  "forced_action": 0,
+  "reward": 0.0,
+  "N": [0, 1, 2, 5, 10, 20, 50, 100, 200, 500],
+  "shared": {"alpha": 0.1, "beta": 5.0},
+  "optimistic_start_sweep": [0.0, 0.5, 1.0],
+  "q_learning": {},
+  "actor_critic": {"alpha_v": 0.1, "alpha_p": 0.1},
+  "reinforce": {"alpha_p": 0.1},
+  "default_policy": {"alpha_0": 0.1, "kappa": 1.0},
+  "miller_2019": {
+    "source": "Miller, Shenhav & Ludvig 2019, Table 1, two-alternative forced choice column",
+    "alpha_H": 0.001, "alpha_R": 0.01,
+    "theta_h": 5.0, "theta_g": 5.0,
+    "w_h": 5.0, "w_g": 5.0, "w_0": 1.0
+  }
+}

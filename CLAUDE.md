@@ -21,6 +21,7 @@ BIRM-Wiki/
 │   └── originals/              ← archived PDFs, kept for provenance; never ingested
 ├── tools/
 │   ├── qmd-index.sh            ← hybrid BM25+vector search script
+├── experiments/                ← one folder per run experiment (p<n>-<slug>/: code, config, results, README); findings are filed on wiki pages
 └── wiki/                       ← all LLM-generated content
     ├── overview.md             ← high-level synthesis of the research area
     ├── priority-tasks.md       ← current priority tasks identified from lint passes
