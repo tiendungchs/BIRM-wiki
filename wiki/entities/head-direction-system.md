@@ -250,7 +250,7 @@ Read-outs: pairwise Kendall `τ` between heading cells (20-ms bins); Isomap embe
 | Earlier reading | After Pak et al. 2026 |
 |---|---|
 | 2014b: contrast falls when the velocity input is removed | Replicated in head-fixed mice. Not seen in head-free mice that stop running, but RL still epochs were split by linear speed only, so head turns at rest are not excluded |
-| (brainstorm, 2014b section) The velocity channel carries the contrast gain; symmetric `LMN` `|ω|` cells are a candidate carrier | Running with **no rotation** restores contrast, better than rotation does. So the gain carrier is not, or not only, angular velocity. A locomotor-state signal is enough |
+| (brainstorm, 2014b section) The velocity channel carries the contrast gain; symmetric `LMN` `\|ω\|` cells are a candidate carrier | Running with **no rotation** restores contrast, better than rotation does. So the gain carrier is not, or not only, angular velocity. A locomotor-state signal is enough |
 | Restraint confound (table above): the effect follows the restraint | Refined: under head fixation it follows **restraint × stillness**. Head-fixed recordings taken during motion (Shinder & Taube 2011's passive rotation, all running epochs here) see a normal ring |
 | Fly and human-fMRI compasses are measured in mismatched setups | A direct mammalian measurement of what head fixation does: the single-cell read-out passes and the population ring fails at rest |
 
