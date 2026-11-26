@@ -847,3 +847,10 @@ One INGEST each:
 - [x] `rajasethupathy-2015-projections-neocortex-top-down-control-memory-retrieval.md` — prefrontal-control · R · 2015
 
 Not filed: Bray 2015, *Nat. Rev. Neurosci.* research highlight (`raw/nrn4055.pdf`) — a one-page secondary summary of Rajasethupathy 2015.
+
+
+## Wave 35 — wave 29's leftovers: the familiarity module, the heading integrator's input, repetition without value
+
+Anchored to `T407` (hippocampal half), `T408`, `T405` design (i) (`P36`). Want-list: `_work/want-list.md`, block A (9 `clip` rows). Nothing clipped yet.
+
+Not acquired: Waltz et al. 1999, *A system for relational reasoning in human prefrontal cortex* (`T336`, `G104`, `T293`), retired by the user on 2026-11-26 after a third search found no open copy. `T336` and `G104` go on citing it second-hand.
