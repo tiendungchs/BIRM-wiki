@@ -861,7 +861,7 @@ One INGEST each:
 - [x] `sauvage-2008-recognition-memory-opposite-effects-hippocampal-damage-recollection-familiarity.md` — hippocampal-entorhinal · R · 2008
 - [x] `moustgaard-2009-induction-habits-rats-forced-choice-t-maze.md` — rl-planning · R · 2009
 - [x] `kirwan-2010-hippocampus-supports-both-recollection-familiarity.md` — hippocampal-entorhinal · R · 2010
-- [ ] `wagner-2025-action-repetition-biases-choice-context-dependent-decision-making.md` — rl-planning · R · 2025
+- [x] `wagner-2025-action-repetition-biases-choice-context-dependent-decision-making.md` — rl-planning · R · 2025
 - [ ] `pak-2026-active-locomotion-rescues-head-direction-attractor-dynamics-head-fixed-mice.md` — attractor-dynamics · R · 2026
 - [ ] `hijazi-2026-diversity-sensorimotor-specialization-head-direction-cells-mouse-thalamus.md` — thalamocortical · R · 2026
 - [ ] `wixted-2008-constructing-rocs-experimental-animals-cautionary-notes.md` — hippocampal-entorhinal · X · 2008
