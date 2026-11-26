@@ -844,6 +844,6 @@ Unrequested drop, anchored after the fact: `T101` (direct anterior-cingulate →
 One INGEST each:
 
 - [x] `pilly-2018-modeling-contextual-modulation-memory-associations-hippocampus.md` — hippocampal-entorhinal · M · 2018
-- [ ] `rajasethupathy-2015-projections-neocortex-top-down-control-memory-retrieval.md` — prefrontal-control · R · 2015
+- [x] `rajasethupathy-2015-projections-neocortex-top-down-control-memory-retrieval.md` — prefrontal-control · R · 2015
 
 Not filed: Bray 2015, *Nat. Rev. Neurosci.* research highlight (`raw/nrn4055.pdf`) — a one-page secondary summary of Rajasethupathy 2015.

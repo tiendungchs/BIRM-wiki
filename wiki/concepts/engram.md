@@ -97,8 +97,24 @@ read  edge: reactivating A partially drives B's units    → traversal is *autom
 
 ---
 
+## A subset of the trace that initiates: highly correlated neurons, and a top-down trigger that finds them
+
+Calcium imaging of mouse CA2/CA3 across fear conditioning (Rajasethupathy et al. 2015; full check at [[wiki/entities/hippocampal-prefrontal-channel.md]]). Not an IEG-tag study: the set is defined by **network degree**, and no cell is tracked by IEG expression.
+
+| Measurement | Result | Reading for the engram object |
+|---|---|---|
+| Active neurons in the learned context | More active cells, **lower** mean pairwise correlation | Learning *sparsifies the correlation graph*: degree distribution moves from Poisson-like to power-law-like |
+| Highly correlated ("HC") neurons: partners at Pearson r > 0.3 above mean + 1 SD | A small class, present only in the learned context; tend to have few partners in the neutral context | Not a strengthened pre-existing assembly; the hub class is **created** by learning |
+| Timing | HC neurons fire before their partners; **78%** are active in the first 20% of a population-wide synchronous event | A sub-population that **initiates** completion events, not only a high-degree node |
+| Top-down stimulation of anterior cingulate terminals | Recruits ~5% of HC neurons before training, ~20% after; non-HC neurons unchanged | A controller input **re-weights onto** the initiator class after learning |
+
+**(brainstorm) The engram may have an internal address structure the tag-and-manipulate criterion does not see.** Tagging identifies the write set; this result adds a second axis *within* it: a few cells that lead events and that a controller can reach. If `k` cells are written, retrieval cost may be set by the number of *leaders*, not by `k`. Untested: no IEG tag was combined with the correlation-defined HC set, so whether HC neurons are a subset of the allocated engram, or a different population, is open. Only ~20% of HC neurons are recruited per trial, so the trigger is stochastic over the hub class rather than a one-to-one address.
+
+---
+
 ## Open problems
 
+- **Are correlation hubs engram cells?** HC neurons (degree-defined, imaging) and tagged cells (IEG-defined, manipulation) have never been measured in the same animal; the hub class could be a read-out of the engram, a sub-population, or an independent object (Rajasethupathy et al. 2015).
 - **What sets `k`, and why is it conserved?** No mechanism is offered for the region-specific set-point, and conservation across salience contradicts every load-dependent optimum in the wiki (T84).
 - **Does overlap-as-edge scale?** With `m` memories and a fixed budget, pairwise linking must saturate; nothing states the maximum degree of a node, nor what happens when a cell belongs to five engrams. The union arithmetic in [[wiki/concepts/sparse-distributed-representations.md]] gives 4–16 as the order of magnitude before mix-and-match errors bite — if that transfers, an engram can hold roughly a dozen edges.
 - **Is the link transitive, and is that desirable?** A→B and B→C share cells with B; whether A and C become behaviourally linked is untested, and unconstrained transitivity collapses the graph.
@@ -121,7 +137,7 @@ read  edge: reactivating A partially drives B's units    → traversal is *autom
 - **[[wiki/entities/hopfield-network.md]]** — the same object under the older vocabulary (Hebb's cell assembly, an auto-associated pattern), but with the causal handle the attractor formulation lacks: an engram is deletable and inducible unit-by-unit, whereas a Hopfield memory is smeared over every weight.
 - **[[wiki/concepts/generalization-optimized-consolidation.md]]** — the rival account of where abstraction comes from: repeated conjunction of traces (this page, asserted) versus a predictability criterion that decides what may be transferred to a slow learner at all.
 - **[[wiki/concepts/synaptic-plasticity.md]]** — supplies the within-engram content: the trace is a set of *cells* selected by excitability, but what is stored inside it is synaptic, and the IEG program (*Fos*, *Arc*) is the transcriptional arm that regulates receptor trafficking downstream of that selection.
-- **[[wiki/entities/hippocampal-prefrontal-channel.md]]** — relocates what consolidation has to produce: the controller's return arrow preferentially innervates high-degree hub neurons that *emerge after learning*, so hub formation rather than the trace itself is the addressable object.
+- **[[wiki/entities/hippocampal-prefrontal-channel.md]]** — relocates what consolidation has to produce: the controller's return arrow preferentially *recruits* high-degree CA2/CA3 neurons that emerge after learning (functional recruitment, ~5% → ~20% of them; the primary source corrects the review's "innervates"), so hub formation rather than the trace itself is the addressable object.
 - **[[wiki/concepts/multi-token-embedding.md]]** — the machine counterpart of recruitment: a transformer mints a representation of a multi-token entity at its final token and stores its attributes as linear subspaces of that vector, which is allocation-plus-attribute-storage with the allocation performed by a learned map rather than by relative excitability — and with no write available at inference, which is exactly what an engram has and it lacks.
 - **[[wiki/concepts/hippocampal-indexing-theory.md]]** — the rival reading of the same tagged cells: an index is also necessary and sufficient for the memory while holding none of its content, so this page's tag-and-manipulate criterion cannot distinguish a content-bearing trace from a pointer (`T28`).
 - **[[wiki/concepts/key-value-memory.md]]** — the computational reading of silent-engram reactivation: in the key-value dual of a trained network a catastrophically forgotten task is restored by multiplying its stored *keys* by a scalar, which is optogenetic reactivation done in parameters — the trace was present and only its address was swamped.
