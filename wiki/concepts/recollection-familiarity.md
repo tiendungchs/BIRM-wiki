@@ -11,6 +11,8 @@
 > **Fourth source.** Kirwan, Wixted & Squire 2010, *A demonstration that the hippocampus supports both recollection and familiarity*, PNAS 107(1):344–348 (`raw/kirwan-2010-hippocampus-supports-both-recollection-familiarity.md`). PubMed Central full text. Supplementary Information (correction formula, model fits, patient magnetic resonance images) is a link only. Squire/Wixted lab, Position A's camp in `T407`, so not independent of that position. See the human butcher-on-the-bus section below.
 >
 > **Fifth source.** Wixted & Squire 2008, *Constructing receiver operating characteristics (ROCs) with experimental animals: Cautionary notes*, Learn. Mem. 15(9):687–690 (`raw/wixted-2008-constructing-rocs-experimental-animals-cautionary-notes.md`). Journal full text, commentary. In-text citations are stripped in the clip (author names and years missing), so cited studies are described, not named. Squire/Wixted lab, Position A's camp. See the method section below.
+>
+> **Sixth source.** Eichenbaum, Sauvage, Fortin & Yonelinas 2008, *ROCs in rats? Response to Wixted and Squire*, Learn. Mem. 15(9):691–693 (`raw/eichenbaum-2008-rocs-in-rats-response-wixted-squire.md`). Journal full text, reply. In-text citations stripped as in the critique. Figure 1 is a thumbnail link only. The authors of both rat studies, Position B's camp. See the method section below.
 
 Why this earns a page. The wiki uses the recollection/familiarity split in at least six places and never states it. [[wiki/entities/esbn.md]] gets it from ablating one scalar. [[wiki/entities/bb-model.md]] gets it from a Papez lesion. [[wiki/concepts/key-value-memory.md]] reads familiarity as a key match. [[wiki/entities/posterior-cingulate-cortex.md]] assigns it to a subregion, and [[wiki/entities/hippocampal-prefrontal-channel.md]] says prefrontal damage spares it. This is the source that put the split on anatomy, and the debate that followed shows which parts are measured.
 
@@ -23,7 +25,8 @@ Why this earns a page. The wiki uses the recollection/familiarity split in at le
 | Dual-process signal detection | `P("old" \| studied) = R + (1 − R)·P(f > c)`, `P("old" \| new) = P(f₀ > c)`; `R` is a threshold recollection probability, and `f`, `f₀` are equal-variance Gaussian familiarity values separated by `d′`. On the receiver-operating-characteristic (ROC) curve, `R` sets the y-intercept and `d′` sets the curvature | Yonelinas 1994; used in the Yonelinas et al. commentary. The equation is the standard form and is **not printed in the source** |
 | Unequal-variance signal detection (the single-process rival) | `f₀ ~ N(0, 1)` for new items, `f ~ N(d′, V_old)` for old items, with `V_old > 1`. The z-transformed ROC is a line with slope `1/√V_old < 1`. Asymmetry then comes from the extra variance of old items, with no threshold term | Macmillan & Creelman 1991, as used by Fortin et al. 2004. Only `V_old > V_new = 1` is printed in the source. The slope relation is standard |
 | Remember/know correction | "Know" responses are only possible when recollection fails, so `F = P(K) / (1 − P(R))`. Raw know rates underestimate familiarity | The constraint is stated in the source (Yonelinas et al.; authors' response). The correction formula is standard |
-| Criterion-shift ROC validity | Points from separate bias conditions trace one ROC only if sensitivity is equal across conditions and only the criterion `c` moves. Not testable from the points without assuming a model | Wixted & Squire 2008 (method section below) |
+| Criterion-shift ROC validity | Points from separate bias conditions trace one ROC only if sensitivity is equal across conditions and only the criterion `c` moves. Not testable from the points without assuming a model (both sides agree). Payoff points are statistically independent, unlike the cumulative points of a rating ROC | Wixted & Squire 2008; Eichenbaum et al. 2008 (method section below) |
+| z-ROC shape test | Unequal variance predicts a **linear** z-ROC. A threshold term (`R` > 0) bends it into a **U**. A significant quadratic term in z-space rejects unequal variance directly. A non-significant curvature in probability space is only a null for linearity. Curvilinear-in-probability and U-shaped-in-z can both hold at once (`R` > 0 and `d′` > 0) | Argument from Eichenbaum et al. 2008. The shape relations are standard |
 | Cue direction | Recall = retrieve an item from a context cue. Recognition = retrieve the context from an item cue | Hasselmo & Wyble 1997 model, cited by Mayes et al. A "biochemical lesion" in that model disrupts recall and spares recognition, with no familiarity term at all |
 
 ---
@@ -145,7 +148,7 @@ Two further readings in the source:
 | Lesion confined to the hippocampal formation, subiculum included | Hippocampus only. Subiculum spared. Partial (mean 42%) |
 | Histologically verified, no ischaemia | Met (radiofrequency, reconstructed sections) |
 | Item **and** associative recognition in the same subjects | Item recognition only |
-| Bias-corrected estimates | The ROC comes from criterion shifts induced by payoff and effort across sessions. Wixted & Squire 2008 (method section below): not shown, since accuracy constancy across the payoff/effort levels was never tested. Unmet for now; Eichenbaum 2008's reply pending |
+| Bias-corrected estimates | The ROC comes from criterion shifts induced by payoff and effort across sessions. Wixted & Squire 2008 (method section below): not shown, since accuracy constancy across the payoff/effort levels was never tested. Eichenbaum et al. 2008: per-level `d′` varies no more than in a human rating ROC, and the same levels give both shapes. Neither proposed independent test run. **Disputed, not met** |
 | Outcome shape | Position B's: familiarity at control level, recollection to zero |
 
 **(brainstorm) The strength-matched control is the instrument machine ablations lack.** An ablation that lowers accuracy and changes the shape of a hit/false-alarm curve may only be weakening the model generically. Fortin's fix carries over directly:
@@ -201,7 +204,7 @@ Fortin et al. 2004 tested single items. Sauvage et al. test pairs, in a design w
 |---|---|
 | Accuracy test vs the reported means | 68 ± 2% vs 62 ± 1% (s.e.m., n = 7 and 8) gives `t` ≈ 6 / √(2² + 1²) ≈ 2.7 (P ≈ 0.02), not the reported `t₁₃` = 1.14. Either the error terms are not s.e.m. or the test is misreported. The "same accuracy, different strategy" claim rests on this number |
 | Linearity of the control ROC | A null quadratic term at n = 7 (P = 0.225), backed by a significant z-ROC curvature (P = 0.009) |
-| Bias correction | Same criterion-shift ROC as Fortin et al. 2004, so the same critique applies (Wixted & Squire 2008, method section below). Their review puts linear associative ROCs as unusual in humans. Reply pending |
+| Bias correction | Same criterion-shift ROC as Fortin et al. 2004, so the same critique applies (Wixted & Squire 2008, method section below). Their review puts linear associative ROCs as unusual in humans. The reply counts U-shaped associative z-ROCs as the majority (59 conditions, 17 studies). Disputed (method section below) |
 | Unitization | Inferred from the shape, not measured. No test of single-element memory after the lesion |
 
 **Against `T407`'s `Closes when`.**
@@ -211,7 +214,7 @@ Fortin et al. 2004 tested single items. Sauvage et al. test pairs, in a design w
 | Lesion confined to the hippocampal formation, subiculum included | Partial (38%). Subiculum not reported in the clip. Medial geniculate nicked in 2 rats |
 | Histologically verified, no ischaemia | Met (radiofrequency, reconstructed extent) |
 | Item **and** associative recognition in the same subjects | Associative only. Fortin et al. 2004 supply item recognition with the same lab and lesion method, but in **different rats** |
-| Bias-corrected estimates | Unmet for now, as for Fortin et al. 2004 |
+| Bias-corrected estimates | Disputed, not met, as for Fortin et al. 2004 |
 | Outcome shape | Neither position as the row states them. A predicts familiarity falls with recollection; it **rises**. B predicts familiarity at control level; it rises from zero. A rise needs a familiarity source outside the hippocampus, so the result is against A and consistent with B plus a strategy shift |
 
 **What this changes on this page.**
@@ -296,9 +299,9 @@ It complements Sauvage's opposite-direction signature: that one needs a task on 
 
 ---
 
-## The method question: is a payoff-shifted ROC bias-corrected? (Wixted & Squire 2008)
+## The method question: is a payoff-shifted ROC bias-corrected? (Wixted & Squire 2008; Eichenbaum et al. 2008)
 
-Critique of the odour procedure behind Fortin et al. 2004 and Sauvage et al. 2008, from Position A's lab (`T407`). The authors' reply (Eichenbaum, Sauvage, Fortin & Yonelinas 2008) is the next ingest; until then this section carries only the critique.
+Critique of the odour procedure behind Fortin et al. 2004 and Sauvage et al. 2008, from Position A's lab (`T407`), then the reply from the authors of both studies (Eichenbaum, Sauvage, Fortin & Yonelinas 2008, subsection below).
 
 **The validity condition.** An ROC built from separate bias conditions is valid only if sensitivity (e.g. `d′`) is the **same at every bias level**, so that only the criterion moves. Whether it is cannot be read from the hit/false-alarm pairs without assuming a model. Memory, modulated by bias, and a non-memory factor (motivation, attention) give the same points. Testing it needs an assay independent of the ROC.
 
@@ -333,11 +336,42 @@ General caveat from the source: those studies use a few stimuli repeated over ma
 | Issue | Status |
 |---|---|
 | Evidence that accuracy varied | None measured. The deep-cup observation is visual; the mechanisms come from other procedures, which the source concedes are dissimilar |
-| Same procedure, both shapes | Under the same five bias conditions, Fortin's controls gave a curvilinear ROC at 30 min and a linear one at 75 min, and Sauvage's lesioned rats a curvilinear one (sections above). A confound fixed to the bias levels would have to interact with delay and lesion to produce this. The critique does not address it. The reply makes this argument (next ingest) |
+| Same procedure, both shapes | Under the same five bias conditions, Fortin's controls gave a curvilinear ROC at 30 min and a linear one at 75 min, and Sauvage's lesioned rats a curvilinear one (sections above). A confound fixed to the bias levels would have to interact with delay and lesion to produce this. The critique does not address it. The reply makes this its main argument (subsection below) |
 | Base-rate claims | From the critics' camp. Citations are stripped in the clip, so the counts (13 + 6, 15) cannot be traced here |
 | Reach | Only the payoff/effort ROCs (Fortin, Sauvage). The confidence ROCs of Kirwan et al. 2010 and of Bowles et al. 2007 ([[wiki/entities/perirhinal-cortex.md]]) are outside it, although the base-rate argument (linear ROCs are rare and suspect) also bears on NB's straightened ROC |
 
-**Against `T407`'s `Closes when`.** The bias-corrected clause stays **unmet** for both rat studies as of this ingest. Neither proposed test has been run on either study. The reply's counter-argument is pending.
+### The reply (Eichenbaum, Sauvage, Fortin & Yonelinas 2008)
+
+Authors' framing: unequal variance cannot produce a linear ROC, so its proponents must find an artefact. The authors fit both models, and dual process fit better in both studies.
+
+**Point by point.**
+
+| Critique | Reply | Reply's evidence |
+|---|---|---|
+| Linear ROCs are near-absent | The count uses probability-space linearity, which rests on failing to find curvature (a null). The direct test is a significant **U-shape in z-space** (Formalisms) | Associative recognition review: 59 conditions from 17 studies, a large majority U-shaped in z-space (word pairs, location, list membership). Linear ROCs also reported in humans at long delays. Citations stripped |
+| Payoff bias manipulation is unusual and suspect | Standard since early signal detection; visual detection with payoffs gave curvilinear ROCs | Review quote: payoff points are statistically independent, so a separate-session procedure suits testing theoretical assumptions; ratings are preferred only for efficiency |
+| Valid only if `d′` is equal at every bias level | Per-level `d′` needs a model, and the requirement holds only inside unequal variance: circular | Computed per-level `d′` under unequal variance anyway. Five "variation scores" per ROC (per-level `d′` − overall `d′`), compared by unpaired *t*-tests with the critics' own 1-h human control ROC: all P > 0.05 |
+| — (percent correct) | Percent correct varies along any **asymmetric** ROC at constant sensitivity, so equal percent correct is not required | Rat ranges 8–13 points, linear and curvilinear ROCs alike. A human 1-h ROC from Wixted's lab: 69–85% (16 points) |
+| Differential outcomes effect | Not applicable | The effect needs hundreds of repetitions of fixed stimulus–response–reward combinations. Here each sample is shown once and rewarded equally, and the differential reward comes only **after** the single test response. In the study cited for "not predictable at sample", the "sample" is the first element of a pair whose full pairing is consistently rewarded |
+| — (direction) | The effect predicts the opposite of the data | Percent correct is **lower** at bias level 1 (most differential reward, right side of the ROC) than at level 5 (equal reward, left side) |
+| Payoff, effort, total reward | None explains the shapes | Identical contingencies give curvilinear (controls, items, 30 min) and linear (controls, items, 75 min; controls, pairs) ROCs. Shape follows memory demand (delay, items vs pairs), as dual process predicts |
+| Base-rate test; fixed-cup / fixed-reward accuracy test | Not run. The authors "appreciate" the suggestion and cite precedent for payoffs instead | — |
+
+**Checks on the reply.**
+
+| Issue | Status |
+|---|---|
+| Circularity | Concedes what the critique already said: sensitivity constancy is not testable from the points without a model. The critique's remedy was an **independent assay** (the two tests). The reply runs neither |
+| Variation-score test | In a rating ROC all points come from the same trials, so sensitivity is equal across criteria by construction, and per-level `d′` scatter there is model misfit plus noise. The test asks whether the rat scatter exceeds that floor. It is a null at n = 6 / 7–8 rats per group against a different species and method, not an equivalence test, and it does not single out the 2 deep-cup levels |
+| Percent-correct range | Tu quoque. By the reply's own argument percent correct is not a constancy measure, so a smaller range shows nothing about sensitivity |
+| Bias level 1's lower accuracy | Level 1 is the most differential payoff, which the critique pairs with the deep "new" cup at the liberal end (method section above). Lower accuracy there is what ROC asymmetry predicts, and also what the critique's **effort** mechanism predicts. It refutes the differential outcomes effect only |
+| Differential outcomes effect | Settled for this procedure. The critique's own caveat already conceded that the outcome is not predictable at sample |
+| Same contingencies, both shapes | The strongest point. A confound fixed to the bias levels cannot alone set the shape. A confound whose effect grows as memory weakens also fails, by the wiki's comparison (not the reply's): lesioned rats at 66% gave a curvilinear ROC and 75-min controls at 64% a linear one under identical contingencies |
+| Base-rate disputes | Both sides cite reviews whose citations are stripped. The associative counts can both hold: curvilinear in probability space (critique) and U-shaped in z-space (reply) are compatible under dual process (Formalisms). The long-delay claims conflict directly: curvilinear "in every other study" (critique) vs linear in humans (reply), untraceable here |
+
+**Against `T407`'s `Closes when`.** The bias-corrected clause stays **disputed, not met** for both rat studies. The exchange ends with the critique's confounds unshown and the reply's defences indirect: a null `d′`-scatter comparison and the same-contingency shape change. Neither independent test has been run.
+
+**(brainstorm) The two camps measure different shape statistics, so a machine ROC should report both.** Report probability-space curvature (with its confidence interval, not only a null) **and** the z-space quadratic term. A U-shape in z rejects a single Gaussian strength readout. Curvature in probability space rejects a pure threshold readout. A model with both a graded match and a thresholded retrieval should show both; an ablation of either component should remove exactly one.
 
 **(brainstorm) A payoff sweep on an agent can change how much evidence it gathers.** The deep-cup mechanism is an information-sampling one: when one response is costly, the animal samples the stimulus less carefully. An RL agent with a learned sampling policy (recurrent steps, glimpses, retrieval calls) can do the same, so its sensitivity can drift with the payoff. Rules for a machine ROC:
 
@@ -404,7 +438,7 @@ The logged-compute check is the machine form of Wixted & Squire's independent as
 ## Open problems
 
 - **No recording separates the two streams' cargo.** The decomposition rests on lesion double dissociations and on c-*fos*, a coarse activity marker. Bures & Fenton argue the c-*fos* decrement could be habituation, not recognition.
-- **Recognition in animals cannot be assigned to a process.** Mumby: rats may solve delayed non-match to sample by whichever strategy their lesion leaves. A&B concede that no independent test shows when an animal is using recollection. Fortin et al. 2004 (section above) are a first attempt: an ROC with an intercept in rats, which a hippocampal lesion removes. Whether criterion shifts induced by payoff license the process reading is contested: Wixted & Squire 2008 name three unequated variables (differential payoff, effort, total reward) and two tests, neither run (method section below). The reply is pending. Sauvage et al. 2008 turn Mumby's objection into a result: on associative recognition, lesioned rats reach similar reported accuracy by familiarity where controls use recollection. The accuracy test does not reproduce from the reported means (section above). Kirwan et al. 2010 add the species question: the same lesion question in humans, measured with confidence ROCs, gives Position A's shape. Either rats differ, or the criterion-shift ROC is not valid.
+- **Recognition in animals cannot be assigned to a process.** Mumby: rats may solve delayed non-match to sample by whichever strategy their lesion leaves. A&B concede that no independent test shows when an animal is using recollection. Fortin et al. 2004 (section above) are a first attempt: an ROC with an intercept in rats, which a hippocampal lesion removes. Whether criterion shifts induced by payoff license the process reading is contested: Wixted & Squire 2008 name three unequated variables (differential payoff, effort, total reward) and two tests, neither run (method section below). The reply (Eichenbaum et al. 2008) disposes of the differential outcomes effect and shows the same bias levels giving both shapes, but runs neither test. Sauvage et al. 2008 turn Mumby's objection into a result: on associative recognition, lesioned rats reach similar reported accuracy by familiarity where controls use recollection. The accuracy test does not reproduce from the reported means (section above). Kirwan et al. 2010 add the species question: the same lesion question in humans, measured with confidence ROCs, gives Position A's shape. Either rats differ, or the criterion-shift ROC is not valid.
 - **Unitization is inferred, never measured.** The compensatory-chunking reading of Sauvage et al. 2008 needs a test of single-element memory in the same lesioned rats. A unitized code predicts that it fails.
 - **Episodic memory has no rat assay.** Clayton & Dickinson 1998's what–where–when test exists for scrub jays only. Rat "recollection" results are spatial or scene results, and Burwell & Eichenbaum, Bures & Fenton, and Whishaw all object to treating space as a proxy for episodes.
 - **The human perirhinal boundary is uncertain** (Graham & Hodges), so human perirhinal cases cannot yet test the familiarity half. Bowles et al. 2007 use a volumetric protocol and find one case. The resection is partial and unilateral and also takes amygdala, temporal pole and entorhinal cortex, so it cannot say which of perirhinal or entorhinal cortex carries the signal.
