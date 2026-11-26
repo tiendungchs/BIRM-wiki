@@ -68,7 +68,7 @@ Proposal:
 **Predictions from the divorce.**
 
 - Dorsolateral-striatum activity should rise with the number of repetitions, and lesions there should reduce value-free perseveration (`β_a`).
-- **Repetition alone should build a habit.** Actions elicited by microstimulation in a context, with no reinforcement, should be facilitated later in that context. Still not run. Greenstreet et al. 2025 stimulate the value-free teaching signal at choice time, but inside a rewarded task.
+- **Repetition alone should build a habit.** Actions elicited by microstimulation in a context, with no reinforcement, should be facilitated later in that context. Still not run. Greenstreet et al. 2025 stimulate the value-free teaching signal at choice time, but inside a rewarded task. Moustgaard & Hau 2009 force T-maze choices with both arms baited, but every forced trial is rewarded (see "Forced repetition in an animal" below).
 - Obsessive–compulsive and tic disorders need not involve faulty valuation.
 
 ---
@@ -113,6 +113,52 @@ It also bears on limitation 1 below. One mechanism appears at two timescales: a 
 
 ---
 
+## Forced repetition in an animal: the reinforced version
+
+> Moustgaard & Hau 2009, *Induction of habits in rats by a forced-choice procedure in T-maze and the effect of pre-test free exploration*, Behav. Processes 82(1):104–107 (`raw/moustgaard-2009-induction-habits-rats-forced-choice-t-maze.md`). Short report: 16 male Wistar rats, 8 per group, Mann–Whitney tests on 5-trial blocks. The source defines a habit by free-choice persistence ("cemented responses"), not by devaluation. It predates Miller et al.
+
+**Design.** The forced arm is the same arm for each rat across training, counterbalanced across rats.
+
+| Phase | Arms baited | Access | Outcome |
+|---|---|---|---|
+| Habituation, 2 × 30 min | Both | Both | Free eating at both ends |
+| Forced trials: 1, then 200 (the source's count) | Both | The other arm is blocked by a box the colour of the maze; food smell passes it | Eat at the open arm (8 s in session 1, 6 s afterwards) |
+| Free-choice challenge, 20 trials, after 1 and after 200 forced trials | Both | Both | The same eating time after every response |
+| Exploration group only: 3 min just before each challenge | **Neither** | Both | No food anywhere |
+
+**The wave's check: were the forced trials unreinforced or reward-matched?** They were neither in design (i)'s sense. Every forced trial was rewarded on the forced arm. Reward was matched only in what each arm *held*: both arms were always baited and both paid the same at test. After habituation the rats never reached the blocked arm, so they never sampled its outcome.
+
+**Results.** The standard group is the one with no exploration period. The comparison is the 200-trial challenge against the 1-trial challenge.
+
+| Read-out | Result |
+|---|---|
+| Visits to the newly opened arm | Down in every block (`p` < .001 over all 20 trials) |
+| Spatial alternation | Down in trials 6–20; **unchanged in trials 1–5** |
+| Position bias | Up over all 20 trials and in trials 6–10 only |
+| Switching arm on the first free trial | 8/8 rats after 1 forced trial; 3/8 after 200 |
+| "Automatic" habit (no visits at all to the other arm) | 0/8 rats |
+| Course within the challenge | More rigid in the last 10 trials than in the first 10 |
+| Exploration group | Mean visits to the opened arm unchanged; the spread grows. 3/8 rats choose the previously blocked arm on 95–100% of trials (an "anti-habit") and 3/8 keep the habit (0–15%) |
+
+- **The authors' reading.** Lower alternation is necessary for a position habit but does not explain it, because lower alternation does not by itself favour either arm. Exploration and alternation compete with the habit most strongly in the first trials of the challenge.
+- **The authors' candidate causes for the anti-habit.** (a) Training induces a general position bias that can land on either side. (b) Finding the habitual arm empty during exploration triggers a response reversal. (c) Rats repeat their first choice after exploration; most rats that flipped chose the opened arm on that first trial.
+
+**Against `T405` design (i).**
+
+| Design (i) requires | This study |
+|---|---|
+| Responses elicited without reinforcement | Elicited by a block, and reinforced on every trial |
+| Outcomes equalised across actions | At test, yes. In training, the alternative's outcome is never sampled |
+| A bias that grows with `N` | Only two levels (1 and 200). At `N` = 1, naive spontaneous alternation dominates (8/8 rats switch) |
+| A bias that survives devaluation and omission | Not tested. The exploration period is an unplanned, uncontrolled omission probe, and 3/8 rats reversed after it |
+
+- **The bias-building result favours B, with one confound.** After habituation both cached values sit near the same `r`. Rewarded forced trials cannot raise `Q(forced)` above `r`. So a pure cache predicts no bias **unless `Q(blocked)` fell**, either because rats oriented to the block and found no food (the source does not report this) or because the habituation prior was below `r`. Miller et al.'s model predicts the bias directly: `R` is matched across arms, so the goal-directed side is indifferent and `H` builds.
+- **The anti-habit decides nothing about the store.** Both positions' full models carry an outcome-reading controller. With the habitual arm found empty and the other arm valued from habituation, `R` (B's goal-directed side) or `Q` (A's cache) switches the choice, and the reward then found on the other arm keeps it there. What the result does show is that 200 forced trials leave at least 3/8 rats short of the handover to habit (`w` still low). Under both models omission-insensitivity is predicted only past that handover.
+- **(brainstorm) The free-choice read-out sums three outcome-free terms.** `logit P(a) ≈ θ_h·H(a) − κ·[a = a_{t−1}] + ν·novelty(a)`. Spontaneous alternation is a choice-history kernel of the *opposite* sign to `β_a` and with a short time constant. Training leaves it intact in trials 1–5 and suppresses it afterwards. This adds a third timescale to limitation 1, which already notes that the operant and bandit fits set `α_H` ~10⁵ apart. A store holding only `H` cannot produce the naive rats' 8/8 switch. Consequence for design (i) in animals: fit the lag kernels, or score only from trial 6 on.
+- **(brainstorm) Repairs that would turn this paradigm into design (i).** (a) Block access before the choice point, or record attempts at the block. This removes the `Q(blocked)` route. (b) Use ≥4 levels of `N`. A cache's bias saturates within ~`1/α` trials, while `H`'s bias keeps growing. (c) End with an omission test. Machine analogue: P35 with the forced action rewarded at `r` = `Q₀` = 1. A pure cache then gives exactly 0, with no negative bias from an optimistic start, while executed-action stores stay positive.
+
+---
+
 ## Placement among the wiki's habit accounts
 
 | Account | What a habit is | Written by | Why it resists devaluation | Why it resists omission |
@@ -149,7 +195,7 @@ It also bears on limitation 1 below. One mechanism appears at two timescales: a 
 ## Open problems
 
 - **Is perseveration the same thing as a habit?** The mechanism is shared, but the time constants are not (limitation 1). The discriminating experiment: does a dorsolateral-striatum lesion that abolishes overtraining habits also remove the per-trial `β_a` kernel?
-- **Repetition-only habit induction** (microstimulation, or instructed forced choice with outcomes equalised) is the direct test of the divorce. It also discriminates against incentive salience, which has no reason to grow from unrewarded repetition (`G121`, `T405`). The teaching signal to stimulate is now identified (TS dopamine, [[wiki/concepts/action-prediction-error.md]]), which makes the test cheaper: stimulate at choice time in a session with outcomes equalised, then test free choice.
+- **Repetition-only habit induction** (microstimulation, or instructed forced choice with outcomes equalised) is the direct test of the divorce. It also discriminates against incentive salience, which has no reason to grow from unrewarded repetition (`G121`, `T405`). The teaching signal to stimulate is now identified (TS dopamine, [[wiki/concepts/action-prediction-error.md]]), which makes the test cheaper: stimulate at choice time in a session with outcomes equalised, then test free choice. The reinforced forced T-maze (Moustgaard & Hau 2009) is the nearest behavioural run. It needs three repairs: no access to the blocked arm, more levels of `N`, and an omission test.
 - **What sets `α_H`, and is it modulated by value?** The source allows value to scale habit *writing*. If it does, the empirical boundary between "value-free" and "value-cached" becomes a question of which term the modulation enters.
 - **The union claim is a prediction, not a result.** "No region has a model-free error without a model-based one" is a universal negative. It is also consistent with [[wiki/concepts/amortized-inference.md]]'s reading (Mishchanchuk et al. 2024) that the model-free update runs over a model-based state estimate.
 
