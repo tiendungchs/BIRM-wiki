@@ -857,7 +857,7 @@ Read `wixted-2008` and `eichenbaum-2008` as a pair: together they decide whether
 
 One INGEST each:
 
-- [ ] `fortin-2004-recollection-like-memory-retrieval-rats-hippocampus.md` — hippocampal-entorhinal · R · 2004
+- [x] `fortin-2004-recollection-like-memory-retrieval-rats-hippocampus.md` — hippocampal-entorhinal · R · 2004
 - [ ] `sauvage-2008-recognition-memory-opposite-effects-hippocampal-damage-recollection-familiarity.md` — hippocampal-entorhinal · R · 2008
 - [ ] `moustgaard-2009-induction-habits-rats-forced-choice-t-maze.md` — rl-planning · R · 2009
 - [ ] `kirwan-2010-hippocampus-supports-both-recollection-familiarity.md` — hippocampal-entorhinal · R · 2010
