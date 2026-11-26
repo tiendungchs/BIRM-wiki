@@ -93,6 +93,26 @@ It also bears on limitation 1 below. One mechanism appears at two timescales: a 
 
 ---
 
+## The forced-action test, run on machines
+
+> `experiments/p35-forced-action/` (P35, 2026-11-26): `T405` design (i), machine version. One state, two actions; `a₁` executed `N` times under zero reward, then the agent is released. Read-out: change in the policy's log-odds for `a₁` (nats). Shared `α` = 0.1, `β` = 5; Miller et al. settings from the source's Table 1, two-alternative column. A test of architectures, not of the brain: it does not move `T405`.
+
+| Agent | Update target | `bias(N)` at N = 10 / 100 / 500 | Side |
+|---|---|---|---|
+| Q-learning, `Q₀` = 0 | `r − Q` | 0 / 0 / 0 | A |
+| Q-learning, `Q₀` = 1 | `r − Q` | −3.26 / −5.00 / −5.00 | neither: against, saturating at `−β·Q₀` |
+| Actor–critic, `V₀` = 0 | `r − V` | 0 / 0 / 0 | A |
+| Actor–critic, `V₀` = 1 | `r − V` | −0.75 / −1.26 / −1.26 | neither: against, saturating |
+| REINFORCE, no baseline | `r·∇log π` | 0 / 0 / 0 | A |
+| Default policy, `π₀` distilled from executed actions | `𝐚 − π₀` | 0.81 / 2.91 / 4.57 | B, unbounded |
+| Default policy, `π₀` distilled from the task policy (Distral as written) | `π − π₀` | 0 / 0 / 0 | A's null, with no value stored |
+| This page's model (`H` + `R` + arbiter) | `𝐚 − H` | 0.014 / 0.162 / 1.174 | B, accelerating: `g` = 0 throughout, so `w` rises with `h` alone (0.27 → 0.60) |
+
+- **The sign follows the update target, not whether a value is stored.** Outcome targets give zero, or a negative bias from a start above the outcome. Executed-action targets give a positive bias. The test has three outcomes; only a positive bias identifies B.
+- **The Distral brainstorm below holds for one distillation target only.** `H` equals a default policy distilled from *executed actions*. Distilled from the task policy, as [[wiki/concepts/default-policy-regularization.md]] states it, forced actions never reach `π₀`.
+
+---
+
 ## Placement among the wiki's habit accounts
 
 | Account | What a habit is | Written by | Why it resists devaluation | Why it resists omission |
