@@ -7,6 +7,8 @@
 > **Second source.** Fortin, Wright & Eichenbaum 2004, *Recollection-like memory retrieval in rats is dependent on the hippocampus*, Nature 431:188–191 (`raw/fortin-2004-recollection-like-memory-retrieval-rats-hippocampus.md`). Author manuscript from PubMed Central. The Supplementary Information (fit procedure, raw hit and false-alarm tables) is not in the clip. Eichenbaum lab, which belongs to the dual-process camp. See the rat ROC section below.
 >
 > **Third source.** Sauvage, Fortin, Owens, Yonelinas & Eichenbaum 2008, *Recognition memory: opposite effects of hippocampal damage on recollection and familiarity*, Nat. Neurosci. 11(1):16–18 (`raw/sauvage-2008-recognition-memory-opposite-effects-hippocampal-damage-recollection-familiarity.md`). Author manuscript from PubMed Central, brief communication. Supplementary Methods and Supplementary Fig. 1 (the regressions) are links only. Same lab and lesion method as Fortin et al. 2004, with Yonelinas. See the associative-recognition section below.
+>
+> **Fourth source.** Kirwan, Wixted & Squire 2010, *A demonstration that the hippocampus supports both recollection and familiarity*, PNAS 107(1):344–348 (`raw/kirwan-2010-hippocampus-supports-both-recollection-familiarity.md`). PubMed Central full text. Supplementary Information (correction formula, model fits, patient magnetic resonance images) is a link only. Squire/Wixted lab, Position A's camp in `T407`, so not independent of that position. See the human butcher-on-the-bus section below.
 
 Why this earns a page. The wiki uses the recollection/familiarity split in at least six places and never states it. [[wiki/entities/esbn.md]] gets it from ablating one scalar. [[wiki/entities/bb-model.md]] gets it from a Papez lesion. [[wiki/concepts/key-value-memory.md]] reads familiarity as a key match. [[wiki/entities/posterior-cingulate-cortex.md]] assigns it to a subregion, and [[wiki/entities/hippocampal-prefrontal-channel.md]] says prefrontal damage spares it. This is the source that put the split on anatomy, and the debate that followed shows which parts are measured.
 
@@ -225,6 +227,72 @@ Machine reading: a model whose relational store is ablated may keep its accuracy
 
 ---
 
+## The hippocampal half in humans: the butcher-on-the-bus test (Kirwan, Wixted & Squire 2010)
+
+**The prediction.** If a hippocampal lesion removes recollection and spares familiarity, items that are strongly familiar should keep their high-confidence "old" rating and lose their source. So patients should show **more** high-confidence recognition without source than controls. This is the "butcher-on-the-bus" state (Mandler 1980: sure you know the man, cannot say from where). The test needs no ROC model.
+
+**Design.**
+
+| Element | Value |
+|---|---|
+| Groups | **H-25**: 5 hippocampal patients. **C-25**: 7 controls, same study conditions. **C-100**: 9 controls with a 4× longer list studied once, to match the patients' overall memory strength |
+| Study | Adjective plus an indoor/outdoor cue (1 s each), 4 s to imagine a scene of that kind, then a rating of image quality. H-25 and C-25 study 25 words 3 times. C-100 studies 100 words once. Instructions: remember the words, not the cue |
+| Test | 1–2 min later. Old/new on a 6-point confidence scale (1 = sure new … 6 = sure old). For items called old, a source judgement (indoor/outdoor), also on 6 points |
+| Butcher-on-the-bus index | % of targets rated Old-6 with low source confidence. Second version: % of targets rated Old-6 without source recollection, after correcting source accuracy for the 50% guess rate (assumes recollection is all-or-none) |
+| Lesion | Bilateral, MRI volumetry only, no histology. Hippocampal volume −33% to −49%, read as near-complete neuron loss from the histology of 2 other patients with ~40% reductions. Thought to include CA fields, dentate gyrus and subicular complex. Parahippocampal gyrus within 2 standard deviations of controls (−8% to +17%). Causes: ischaemia (kidney failure, toxic shock), unknown, drug overdose with respiratory failure (2), cardiac arrest |
+
+**Results.**
+
+| Measure | H-25 | C-100 | C-25 |
+|---|---|---|---|
+| Item `d′`, source accuracy | Impaired | Impaired, ≈ H-25 | Best (P < 0.05 vs both) |
+| Old-6 targets that are correct | 0.84 | 0.91 | 0.99 |
+| Foils rated Old-6 (criterion) | 0.10 ± 0.06 | — | 0.01 ± 0.01 |
+| Targets rated 4–5 (weak "old") | 42.0 ± 11.7% | — | 6.3 ± 1.7% |
+| Old-6 + high source confidence | Lower than C-25 | ≈ H-25 | Highest |
+| **Old-6 + low source confidence (butcher-on-the-bus)** | **Not higher**: no group difference, numerically lowest with C-100 | — | Numerically highest |
+| Old-6 + corrected source failure | No group difference, numerically lower than C-25 | — | Numerically highest |
+| ROC fit, χ²(3): unequal variance vs dual process | 6.49 vs 6.60 | 12.84 vs 27.69 | 7.14 vs 8.34 |
+| Dual-process `R` | Lowest | > H-25 (P < 0.05) | > both |
+| Dual-process familiarity `d′` | < C-25 | < C-25 | Highest |
+
+- **The criterion bias works against the authors.** Patients use a laxer Old-6 criterion (10× the false alarms). That lets weaker targets into Old-6, which should *inflate* their butcher-on-the-bus rate. It still does not rise.
+- **Unequal-variance reading.** The lesion, and the long list, lower both the mean and the variance of target strength. If target strength is a sum of recollection and familiarity, both fell.
+- **Authors' conclusion.** Hippocampal damage lowers familiarity as well as recollection. Their clinical impression agrees: these patients are not often in a state of full familiarity without the where or when.
+
+**What this adds to the remember/know debate.** Instructions say "know" means sure it is old, with no source. Yet subjects mostly give "know" at low-to-medium confidence (Dunn 2004; Wixted & Stretch 2004, cited). The patients' 42% vs 6.3% of weak "old" ratings gives the same reading: a raised "know" rate in amnesia means more weak memories, not intact familiarity. This weakens the raw know-rate evidence in the Contested points table and in Yonelinas et al.'s re-analysis. It does not touch Eldridge et al.'s fMRI result on [[wiki/entities/perirhinal-cortex.md]].
+
+**Checks on the reading.**
+
+| Issue | Status |
+|---|---|
+| Against the dual-process fit itself | At matched item `d′` and source accuracy, patients have **less** `R` than the strength-matched controls (P < 0.05). Familiarity `d′` is not reported as different between them. On the authors' own second model, then, the lesion costs recollection more than a generic weakening does. That is Yonelinas et al.'s "both, recollection disproportionately", and the authors do not discuss it |
+| Strength-matched control | C-100 looks like the patients on every butcher-on-the-bus measure. In rats, Fortin et al. 2004's matched control diverged from the lesion. Here, on the model-free measures, it does not |
+| Null result | The core claim is a non-difference at n = 5 / 7 / 9. The direction (numerically lower in patients) is what carries it, not a test of equivalence |
+| What "source" covers | One binary attribute (indoor/outdoor imagery), tested 1–2 min after study. Low source confidence does not rule out recollecting other details. The dual-process `R` does include them, and it also falls |
+| Lesion | Hypoxic/ischaemic, MRI only. This is the pathology Position B blames for hidden extra-hippocampal damage (`T407`) |
+
+**Rat ROCs, as the authors read them.** Fortin et al. 2004 and Sauvage et al. 2008 mean either that rats differ from humans here, or that the criterion-shift ROC violates the assumptions of ROC analysis (Wixted & Squire 2008, queued in wave 35).
+
+**Against `T407`'s `Closes when`.**
+
+| Requirement | Kirwan et al. 2010 |
+|---|---|
+| Lesion confined to the hippocampal formation, subiculum included | Subicular complex thought to be included. Parahippocampal volume normal. Extra-hippocampal damage below MRI resolution is not excluded |
+| Histologically verified, no ischaemia | **Not met.** MRI only. All causes are hypoxic/ischaemic or unknown |
+| Item **and** associative recognition in the same subjects | Item recognition plus source (context) memory in the same subjects. Source is a context judgement, not old vs rearranged pairs |
+| Bias-corrected estimates | Confidence-rating ROC, the standard human method. Plus a model-free index whose known bias goes against the conclusion |
+| Outcome shape | Position A's: familiarity falls with recollection. The qualifier is the dual-process check above: `R` falls more than a strength-matched weakening predicts |
+
+**(brainstorm) The butcher-on-the-bus rate is an ablation readout that needs no curve fit.** For a model with a store and an item gate: ablate the store, then count the items rated "old" with top confidence whose bound attribute is read at chance. A separate gate (Position B) predicts that this count **rises** after the ablation. A gate that is the store's own key match ([[wiki/concepts/key-value-memory.md]]) predicts that it stays the same or falls. Two controls carry over from this paper:
+
+1. A strength-matched arm (a larger study set, as C-100 has).
+2. A record of the high-confidence false-alarm rate. A laxer threshold inflates the count, so a null at a laxer threshold is the stronger null.
+
+It complements Sauvage's opposite-direction signature: that one needs a task on which the two components compete, this one needs only one bound attribute per item.
+
+---
+
 ## Clinical anchors
 
 | Case or group | Pattern |
@@ -236,6 +304,7 @@ Machine reading: a model whose relational store is ablated may keep its accuracy
 | Mammillary-region tumours (Vann & Aggleton 2004, reviewing; Kapur et al. 1998) | Delayed recall worst; recall worse than recognition; **source and context judgements impaired**. Two cases with mammillary bodies obliterated and little thalamic damage: mild to moderate recall deficits, recognition largely intact, "not amnesia" |
 | Anterior thalamic infarct (Schnider et al. 1996) | Recognition marred by false positives; normal with nonsense words and designs, where context cannot help |
 | Three developmental hippocampal cases (Vargha-Khadem et al. 1997) | Episodic amnesia with relatively preserved recognition and near-normal semantic learning |
+| Five hypoxic/ischaemic hippocampal patients, MRI-only lesion estimate (Kirwan et al. 2010; section above) | High-confidence recognition without source is **not** more common than in controls. Familiarity and recollection both fall. On the dual-process fit, recollection falls more than in strength-matched controls |
 | Patient EP (Hamann & Squire 1997) | Chance recognition with intact priming. Familiarity is therefore not priming |
 | Thalamic infarct at the internal medullary lamina, sparing mediodorsal, anterior nuclei and mammillothalamic tract (Witter & Van der Werf) | The reverse: impaired face recognition, spared visual association learning |
 | Patient NB: left anterior temporal resection taking part of perirhinal and entorhinal cortex, hippocampus spared (Bowles et al. 2007; detail on [[wiki/entities/perirhinal-cortex.md]]) | The cortical reverse case. Familiarity impaired, recollection normal or above, overall recognition normal, across remember/know, ROC and a 400 vs 2,000 ms response deadline. Her ROC turns more linear, the shape a threshold-only recollection predicts |
@@ -276,7 +345,7 @@ Machine reading: a model whose relational store is ablated may keep its accuracy
 ## Open problems
 
 - **No recording separates the two streams' cargo.** The decomposition rests on lesion double dissociations and on c-*fos*, a coarse activity marker. Bures & Fenton argue the c-*fos* decrement could be habituation, not recognition.
-- **Recognition in animals cannot be assigned to a process.** Mumby: rats may solve delayed non-match to sample by whichever strategy their lesion leaves. A&B concede that no independent test shows when an animal is using recollection. Fortin et al. 2004 (section above) are a first attempt: an ROC with an intercept in rats, which a hippocampal lesion removes. Whether criterion shifts induced by payoff license the process reading is pending the Wixted & Squire 2008 / Eichenbaum 2008 ingests. Sauvage et al. 2008 turn Mumby's objection into a result: on associative recognition, lesioned rats reach similar reported accuracy by familiarity where controls use recollection. The accuracy test does not reproduce from the reported means (section above).
+- **Recognition in animals cannot be assigned to a process.** Mumby: rats may solve delayed non-match to sample by whichever strategy their lesion leaves. A&B concede that no independent test shows when an animal is using recollection. Fortin et al. 2004 (section above) are a first attempt: an ROC with an intercept in rats, which a hippocampal lesion removes. Whether criterion shifts induced by payoff license the process reading is pending the Wixted & Squire 2008 / Eichenbaum 2008 ingests. Sauvage et al. 2008 turn Mumby's objection into a result: on associative recognition, lesioned rats reach similar reported accuracy by familiarity where controls use recollection. The accuracy test does not reproduce from the reported means (section above). Kirwan et al. 2010 add the species question: the same lesion question in humans, measured with confidence ROCs, gives Position A's shape. Either rats differ, or the criterion-shift ROC is not valid.
 - **Unitization is inferred, never measured.** The compensatory-chunking reading of Sauvage et al. 2008 needs a test of single-element memory in the same lesioned rats. A unitized code predicts that it fails.
 - **Episodic memory has no rat assay.** Clayton & Dickinson 1998's what–where–when test exists for scrub jays only. Rat "recollection" results are spatial or scene results, and Burwell & Eichenbaum, Bures & Fenton, and Whishaw all object to treating space as a proxy for episodes.
 - **The human perirhinal boundary is uncertain** (Graham & Hodges), so human perirhinal cases cannot yet test the familiarity half. Bowles et al. 2007 use a volumetric protocol and find one case. The resection is partial and unilateral and also takes amygdala, temporal pole and entorhinal cortex, so it cannot say which of perirhinal or entorhinal cortex carries the signal.
@@ -289,7 +358,7 @@ Machine reading: a model whose relational store is ablated may keep its accuracy
 - **[[wiki/entities/anterior-thalamic-nuclei.md]]** — the thalamic node of the recollection system. A&B's 1999 reformulation put these nuclei at the core of anterograde amnesia, and their lesions reproduce the hippocampal profile: allocentric spatial and object-in-place deficits with object recognition spared.
 - **[[wiki/entities/mediodorsal-thalamus.md]]** — the proposed thalamic node of the familiarity system. Its neurons decrement on repetition and its lesions impair recognition for large stimulus sets as perirhinal lesions do, but the perirhinal input is sparse, and A&B partly concede that its role runs through prefrontal cortex.
 - **[[wiki/entities/hippocampal-diencephalic-cingulate-network.md]]** — the anatomy of the recollection system traced edge by edge. The 1999 "extended hippocampal system" is this network's fornix-borne diencephalic route, picked out because it carries the store's output to the diencephalon.
-- **[[wiki/concepts/key-value-memory.md]]** — the computational reading of familiarity as a key match that completes before any value is read. Hintzman's ~100 ms earlier recognition intercept is the timing evidence for it. `T407` asks whether that key belongs to the store or to a separate cortical module.
+- **[[wiki/concepts/key-value-memory.md]]** — the computational reading of familiarity as a key match that completes before any value is read. Hintzman's ~100 ms earlier recognition intercept is the timing evidence for it. `T407` asks whether that key belongs to the store or to a separate cortical module. Kirwan et al. 2010's patients lose the match along with the store, which is the in-store reading's prediction.
 - **[[wiki/entities/esbn.md]]** — the same split produced by ablating one scalar: without the per-row confidence, tasks that need *how well* a memory matched fail and tasks that need *which* row matched survive. That is the familiarity/recollection pattern inside one store, which is Position A's shape.
 - **[[wiki/entities/bb-model.md]]** — the recollection half run as a model: removing the head-direction input to its frame-conversion bank abolishes recollection and leaves perirhinal recognition intact, which is the 1999 prediction for a Papez-circuit lesion.
 - **[[wiki/concepts/complementary-learning-systems.md]]** — the two-store account this page splits further. CLS's fast store does recollection, but A&B put familiarity in a third place: neither the fast store nor the slow neocortical learner, but a perirhinal item code learned in one trial. Sauvage et al. 2008 add a route between them: without the hippocampus, cortex appears to unitize element pairs so that the item code can judge arrangements, which is CLS's slow conjunctive learning used as a fallback.
