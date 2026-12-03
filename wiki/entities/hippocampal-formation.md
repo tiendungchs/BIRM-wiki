@@ -198,7 +198,7 @@ Only a one-fibre threshold reaches the observed 2.5%; transmission failures coul
 |---|---|---|
 | `T28` | Map (edges between hippocampal cells) or index (conjunctions binding cortical codes); the proposed schedule is map in novel structure, index once cortex has structured that world | `LEANING` |
 | `T33` | CA1 as relay, recombiner, or learned invertible decoder | `LIVE` |
-| `T107` | Whether the graph a plan runs on is here or in the cortical controller | `LIVE` |
+| `T107` | Whether the formation knows what a move leads to (edges learned here, the prefrontal cortex decides on its answers), or gives only the current place while the prefrontal cortex builds the graph | `LIVE` |
 | `T203` | Whether abstract format is a hippocampal specialisation or shared with prefrontal cortex | `LIVE` |
 | `T340` | Whether the store returns its output to the stream that wrote it; reciprocity holds as anatomy at the subiculum, and the two functional studies find stream-crossing | `LIVE` |
 | `T381` | Whether the diencephalic route is a relay or a second stream; the branch point is at the subicular cell of origin | `LIVE` |

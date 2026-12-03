@@ -170,7 +170,7 @@ Against **Hasselmo's (2005) prefrontal columnar planner**, its nearest neighbour
 | **Structured maze only** | Corridors and intersections give clean decision points. Open-field behaviour is predicted, not shown |
 | **Exponential decay is the value function** | Elegant, but it means value is *purely* a function of graph distance. Any environment where the best path is not the shortest path is outside the model |
 
-**The framing claim underneath all of this is contested.** Putting the topological graph in cortex and instances in the hippocampus runs against the wiki's default cognitive-map account — see [[wiki/empirical-tensions.md]] T107.
+**The framing claim underneath all of this is contested.** Having the prefrontal cortex build the graph and plan on it, with the hippocampus giving only the place the animal is at now, runs against the wiki's default cognitive-map account, in which the hippocampal formation is the system that knows what a move leads to — see [[wiki/empirical-tensions.md]] T107.
 
 ---
 
