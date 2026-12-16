@@ -121,7 +121,7 @@ The ladder is a **priority order, not a quality order**: L0 before L1 before L2,
 | T121 | Is event-model updating controlled by one signal or by several? | `L2` | `LEANING` | 1 | [[wiki/tensions/t121.md]] |
 | T122 | What does phasic dopamine carry — a reward prediction error, or the precision of a prediction error? | `L2` | `LIVE` | 9 | [[wiki/tensions/t122.md]] |
 | T123 | Does active inference remove the exploration–exploitation weight, or only fix its value? | `L3` | `LEANING` | 2 | [[wiki/tensions/t123.md]] |
-| T124 | Which epistemic term does the work — uncertainty about the *state*, or uncertainty about the *model*? | `L3` | `LIVE` | 5 | [[wiki/tensions/t124.md]] |
+| T124 | Which epistemic term does the work — uncertainty about the *state*, or uncertainty about the *model*? | `L3` | `LIVE` | 6 | [[wiki/tensions/t124.md]] |
 | T125 | Does the epistemic term help or hurt once it is implemented? | `L3` | `LIVE` | 3 | [[wiki/tensions/t125.md]] |
 | T127 | Is uncertainty itself represented, or only the value of resolving it? | `L2` | `LIVE` | 4 | [[wiki/tensions/t127.md]] |
 | T128 | Are all precisions inferred, or are some structural constants? | `L3` | `LIVE` | 3 | [[wiki/tensions/t128.md]] |
@@ -232,7 +232,7 @@ The ladder is a **priority order, not a quality order**: L0 before L1 before L2,
 | T260 | Does the brain have an absolute activity baseline, or only relative ones? | `L0-INSTR` | `LEANING` | 1 | [[wiki/tensions/t260.md]] |
 | T262 | During an externally directed task, does the default mode network decouple from task-positive systems or integrate with them? | `L2` | `BOTH` | 4 | [[wiki/tensions/t262.md]] |
 | T263 | Does within-module connectivity move with brain state, or only between-module connectivity? | `L4` | `LIVE` | 2 | [[wiki/tensions/t263.md]] |
-| T265 | Where does the default mode network sit relative to the sensory-fugal hierarchy? | `L4` | `LEANING` | 2 | [[wiki/tensions/t265.md]] |
+| T265 | Where does the default mode network sit relative to the sensory-fugal hierarchy? | `L4` | `LEANING` | 3 | [[wiki/tensions/t265.md]] |
 | T266 | Can a working memory held in synaptic weights be operated on, or only stored? | `L1` | `LIVE` | 1 | [[wiki/tensions/t266.md]] |
 | T267 | Which function do the medial prefrontal / posterior cingulate / precuneus hubs serve — broadcasting current content, or generating internal content? | `L1` | `LIVE` | 3 | [[wiki/tensions/t267.md]] |
 | T268 | Is there one commit event or two? | `L2` | `LIVE` | 1 | [[wiki/tensions/t268.md]] |
@@ -247,14 +247,14 @@ The ladder is a **priority order, not a quality order**: L0 before L1 before L2,
 | T277 | Is the single-neuron receptive field still the right unit of description above the thalamus? | `L0-INSTR` | `LIVE` | 5 | [[wiki/tensions/t277.md]] |
 | T278 | Is a single feedforward pass sufficient for object recognition, or is inter-areal feedback part of the computation? | `L2` | `BOTH` | 3 | [[wiki/tensions/t278.md]] |
 | T279 | Does decoding an attended feature from a population imply that population carries a feature-tuned gain signal? | `L0-INSTR` | `LIVE` | 2 | [[wiki/tensions/t279.md]] |
-| T281 | Is a neuromodulatory channel unaddressed by construction? | `L2` | `LEANING` | 2 | [[wiki/tensions/t281.md]] |
+| T281 | Is a neuromodulatory channel unaddressed by construction? | `L2` | `LEANING` | 3 | [[wiki/tensions/t281.md]] |
 | T282 | Does eliminating catastrophic forgetting solve continual learning, or only relocate it? | `L0` | `LIVE` | 3 | [[wiki/tensions/t282.md]] |
 | T283 | Can the router that selects among stored structures be a learned discriminative network, or must it be Bayes' rule over generative models? | `L3` | `LIVE` | 2 | [[wiki/tensions/t283.md]] |
 | T285 | Is there a floor below which mechanistic description is impossible in principle, or only in practice? | `META` | `LIVE` | 1 | [[wiki/tensions/t285.md]] |
 | T286 | Is write-side randomization content-blind? | `L3` | `LIVE` | 2 | [[wiki/tensions/t286.md]] |
 | T287 | Must a compound representation stay decomposable into its constituents? | `L3` | `BOTH` | 2 | [[wiki/tensions/t287.md]] |
 | T288 | Can a domain-general learner acquire hierarchical syntactic structure from positive evidence alone? | `L0` | `LIVE` | 1 | [[wiki/tensions/t288.md]] |
-| T289 | Did the human-specific capacity require a new component, or a re-weighting of components that were already there? | `L1` | `LIVE` | 8 | [[wiki/tensions/t289.md]] |
+| T289 | Did the human-specific capacity require a new component, or a re-weighting of components that were already there? | `L1` | `LIVE` | 9 | [[wiki/tensions/t289.md]] |
 | T290 | Is the human-unique lateralisation an adaptation for the functions that are lateralised, or a consequence of being large? | `L4` | `LIVE` | 2 | [[wiki/tensions/t290.md]] |
 | T291 | When a model fails a capability test, has the capability been measured, or its deployment under one frame? | `L0-INSTR` | `LIVE` | 4 | [[wiki/tensions/t291.md]] |
 | T292 | The ape null on shared intentionality: is the representation absent, or present and undeployed? | `L0-INSTR` | `LIVE` | 3 | [[wiki/tensions/t292.md]] |
@@ -298,7 +298,7 @@ The ladder is a **priority order, not a quality order**: L0 before L1 before L2,
 | T331 | Do generalizable concepts require one transmodal store, or do direct modality-to-modality connections suffice? | `L1` | `LEANING` | 2 | [[wiki/tensions/t331.md]] |
 | T332 | Which frontal region is the apex of the lateral-frontal control hierarchy, and does "apex" survive the choice of ordering criterion? | `L2` | `LIVE` | 8 | [[wiki/tensions/t332.md]] |
 | T333 | Can long-range theta coherence carry content between two modules, or does it only index a shared relay? | `L2` | `LIVE` | 3 | [[wiki/tensions/t333.md]] |
-| T334 | Is an unobserved relational path written at encoding, or composed at retrieval? | `L2` | `LIVE` | 12 | [[wiki/tensions/t334.md]] |
+| T334 | Is an unobserved relational path written at encoding, or composed at retrieval? | `L2` | `LIVE` | 13 | [[wiki/tensions/t334.md]] |
 | T335 | Do matrix problems and four-term analogies measure the same relational competence? | `L0-INSTR` | `LIVE` | 7 | [[wiki/tensions/t335.md]] |
 | T336 | Is the analogy integrator a 0.33 cc left frontopolar site, or a right frontal network? | `L1` | `LIVE` | 7 | [[wiki/tensions/t336.md]] |
 | T337 | Is working-memory capacity a duty cycle over a periodic frame, or a rate of aperiodic bursts? | `L1` | `LIVE` | 2 | [[wiki/tensions/t337.md]] |
@@ -319,7 +319,7 @@ The ladder is a **priority order, not a quality order**: L0 before L1 before L2,
 | T352 | Should a fast store hold the *maximum* return ever seen, or an estimate of the expectation? | `L2` | `LIVE` | 4 | [[wiki/tensions/t352.md]] |
 | T353 | Does a sample-efficiency result measure the agent, or the benchmark's exact-state-revisit rate? | `L0-INSTR` | `LIVE` | 7 | [[wiki/tensions/t353.md]] |
 | T354 | Does a growth schedule buy *competence*, or only *compute*? | `L0` | `LIVE` | 4 | [[wiki/tensions/t354.md]] |
-| T355 | Is the second midbrain dopamine channel a valence-blind salience magnitude, or a signed aversion channel? | `L2` | `LIVE` | 5 | [[wiki/tensions/t355.md]] |
+| T355 | Is the second midbrain dopamine channel a valence-blind salience magnitude, or a signed aversion channel? | `L2` | `LIVE` | 6 | [[wiki/tensions/t355.md]] |
 | T356 | Does a homeostatic need drive behaviour by signalling a deficit to be reduced, or by potentiating the positive value of the outcome? | `L2` | `LIVE` | 5 | [[wiki/tensions/t356.md]] |
 | T357 | Does a negative teaching signal carry its address, or is the address discarded at the first relay? | `L2` | `LIVE` | 6 | [[wiki/tensions/t357.md]] |
 | T358 | Does novelty enter valuation as a bonus or as a penalty? | `L0` | `LIVE` | 11 | [[wiki/tensions/t358.md]] |
@@ -358,7 +358,7 @@ The ladder is a **priority order, not a quality order**: L0 before L1 before L2,
 | T391 | Should a fast store's write gate be uncoordinated across units, sequenced, or rate-regulated? | `L2` | `LIVE` | 5 | [[wiki/tensions/t391.md]] |
 | T392 | Is forgetting the loss of a trace, or the loss of its address? | `L1` | `LIVE` | 6 | [[wiki/tensions/t392.md]] |
 | T393 | Is the dentate separator a slope or a threshold? | `L2` | `LIVE` | 5 | [[wiki/tensions/t393.md]] |
-| T394 | What makes map switching discrete: a posterior over hidden states, or a binding to a preconfigured attractor's coordinates? | `L1` | `LIVE` | 10 | [[wiki/tensions/t394.md]] |
+| T394 | What makes map switching discrete: a posterior over hidden states, or a binding to a preconfigured attractor's coordinates? | `L1` | `LIVE` | 11 | [[wiki/tensions/t394.md]] |
 | T395 | Does a second-order cue retrieve the specific outcome's value, or only a US-general affective state? | `L1` | `LIVE` | 10 | [[wiki/tensions/t395.md]] |
 | T396 | In a common currency, are a gain and a loss of the same magnitude equal and opposite? | `L0` | `LIVE` | 2 | [[wiki/tensions/t396.md]] |
 | T397 | Is the effort cost term one block serving both domains, or two separately-addressed costs for cognitive and physical effort? | `L1` | `LIVE` | 4 | [[wiki/tensions/t397.md]] |
