@@ -221,7 +221,7 @@ Only a one-fibre threshold reaches the observed 2.5%; transmission failures coul
 
 ## How it maps to model components
 
-Per [[wiki/concepts/abstraction-graph.md]], a computational model is a reference for how a requirement row was approximated, not a component. The rows the formation is the brain candidate for: **2a** (binder for ground facts), **9** (provenance by reinstating the intermediary), **11** (one-shot write for ground facts), and the store rows of the holding-state table (labile and durable episodic index); it is one leg of **6** through its input gateway, and the thing row **13**'s slow store is complementary to.
+Per [[wiki/concepts/abstraction-graph.md]], a computational model is a reference for how a requirement row was approximated, not a component. The rows the formation is the brain candidate for: **1** (the fast-rate half: binder for ground facts), **5** (cue-dependent completion returning every candidate), **8** (the one-shot half of the write), **9** (provenance by reinstating the intermediary), **10** (the fast store, set against the slow learner) and **11** (the dentate's separation stage before completion); it is also the Correspondence of wiring lines W9 (stored facts as cues offline) and W10 (an index that holds links, not content).
 
 | Model | Stage of the circuit it realises | What it omits, per its own page |
 |---|---|---|
